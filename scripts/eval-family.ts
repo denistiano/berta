@@ -1,0 +1,11 @@
+import { readFileSync } from "node:fs";
+import { generate, isHeldOut } from "../src/train/generate";
+import { evaluate } from "../src/train/train";
+const menu = JSON.parse(readFileSync("menu/menu.json", "utf8"));
+const model = JSON.parse(readFileSync("model/nlu.json", "utf8"));
+const fam = process.argv[2];
+const k = Number(process.argv[3] ?? 12);
+const test = generate(menu, Number(process.env.BERTA_SAMPLES ?? 10000), 7).filter((s) => isHeldOut(s.tid) && (!fam || s.family === fam));
+const ev = evaluate(menu, model, test, 400);
+console.log(fam, "n", ev.n, "exact", ev.exactMatch.toFixed(3), "intent", ev.intentAcc.toFixed(3));
+for (const f of ev.failures.slice(0, k)) console.log("-", f.text, "|", f.intent, "->", f.act, "\n   want:", f.want.join(" ; "), "\n   got: ", f.got.join(" ; "));
