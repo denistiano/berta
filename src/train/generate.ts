@@ -295,13 +295,54 @@ export class Generator {
 
   fam_add_people(lang: Lang): Sample | null {
     const forms = lang === "bg"
-      ? [["за мен", "а за нея"], ["аз ще взема", "а той ще вземе"], ["за мен", "а за детето"], ["на мен", "а на колегата"], ["аз искам", "а приятелката ми"]]
+      ? [["за мен", "а за нея"], ["аз ще взема", "а той ще вземе"], ["за мен", "а за детето"], ["на мен", "а на колегата"], ["аз искам", "а приятелката ми"], ["за жена ми", "а за мен"], ["за мъжа ми", "а за сина ми"], ["за колегата", "а за мен"]]
       : [["for me", "and for her"], ["i'll have", "and she'll have"], ["for me", "and for the kid"], ["i'd like", "and my friend wants"], ["for him", "and for me"]];
     const tIdx = this.int(0, forms.length - 1);
     const a = this.itemPhrase(lang), b = this.itemPhrase(lang);
     if (a.line.itemId === b.line.itemId) return null;
     const chunks: Chunk[] = [[forms[tIdx][0], "O"], ...a.chunks, [",", "O"], [forms[tIdx][1], "O"], ...b.chunks];
     return this.build("add_people", lang, tIdx, "add", chunks, [], [a.line, b.line]);
+  }
+
+  /** In-sentence self-corrections: "две коли, ъъъ, не, по-добре фанта", "три кебапчета, всъщност четири". */
+  fam_correct(lang: Lang): Sample | null {
+    const forms = lang === "bg"
+      ? [", ъъъ, по-добре", ", ъъъ, чакай, по-скоро", ", всъщност", ", или по-скоро", ", тоест"]
+      : [", uh, actually", ", uh, wait, make that", ", actually", ", i mean", ", or rather", ", hold on, make that"];
+    const tIdx = this.int(0, forms.length - 1);
+    const a = this.pick(this.items.filter((x) => !x.requiresVariant));
+    const n = this.chance(0.5) ? 1 : this.int(2, 4);
+    const num = (k: number, it: MenuItem) => lang === "bg" ? bgNumber(k, it.gender) : k === 1 ? "a" : enNumber(k);
+    const chunks: Chunk[] = [[num(n, a), "QTY"], [this.itemSurface(a, lang, n), "ITEM"], [forms[tIdx], "O"]];
+    if (this.chance(0.35)) {
+      const m = this.int(1, 6);
+      if (m === n) return null;
+      chunks.push([lang === "bg" ? bgNumber(m, a.gender) : enNumber(m), "QTY"]);
+      return this.build("correct", lang, tIdx, "add", chunks, [], [this.newLine(a, m)]);
+    }
+    const b = this.pick(this.items.filter((x) => !x.requiresVariant && x.id !== a.id && x.cat === a.cat));
+    if (!b) return null;
+    chunks.push([this.itemSurface(b, lang, 1), "ITEM"]);
+    return this.build("correct", lang, tIdx, "add", chunks, [], [this.newLine(b, n)]);
+  }
+
+  /** Subsets that pick variants: "четири бири, две Загорка и две Каменица", "две бири, едната Загорка, другата Каменица". */
+  fam_subset_variant(lang: Lang): Sample | null {
+    const it = this.pick(this.items.filter((x) => x.requiresVariant && (x.variants?.length ?? 0) >= 2));
+    if (!it) return null;
+    const vs = shuffle([...it.variants!], this.rnd);
+    const tIdx = this.int(0, 1);
+    const total = tIdx === 1 ? 2 : this.int(3, 5);
+    const k = tIdx === 1 ? 1 : this.int(1, total - 1);
+    const mk = (q: number, v: string) => { const l = this.newLine(it, q); l.variant = v; delete l.needsVariant; return l; };
+    const vName = (v: (typeof vs)[number]) => (lang === "bg" ? v.bg : v.en);
+    const chunks: Chunk[] = [[lang === "bg" ? bgNumber(total, it.gender) : enNumber(total), "QTY"], [this.itemSurface(it, lang, total), "ITEM"], [",", "O"]];
+    if (tIdx === 1) {
+      chunks.push([lang === "bg" ? (it.gender === "f" ? "едната" : "единият") : "one", "QTY"], [vName(vs[0]), "ITEM"], [lang === "bg" ? (it.gender === "f" ? ", другата" : ", другото") : ", the other", "O"], [vName(vs[1]), "ITEM"]);
+    } else {
+      chunks.push([lang === "bg" ? bgNumber(k, it.gender) : enNumber(k), "QTY"], [vName(vs[0]), "ITEM"], [lang === "bg" ? "и" : "and", "O"], [lang === "bg" ? bgNumber(total - k, it.gender) : enNumber(total - k), "QTY"], [vName(vs[1]), "ITEM"]);
+    }
+    return this.build("subset_variant", lang, tIdx, "add", chunks, [], [mk(k, vs[0].id), mk(total - k, vs[1].id)]);
   }
 
   fam_add_more(lang: Lang): Sample | null {
@@ -534,7 +575,7 @@ const TAILS_BG = ["", "", "моля", "благодаря", "значи", "то�
 const TAILS_EN = ["", "", "please", "thanks", "then", "for now"];
 const FAMILY_WEIGHTS: [string, number][] = [
   ["add", 30], ["add_scope", 5], ["add_distrib", 3], ["add_people", 4], ["add_more", 5], ["remove", 8], ["replace", 8], ["repeat", 4],
-  ["modify", 10], ["question", 9], ["note", 4], ["confirm", 4], ["cancel", 3], ["greeting", 3], ["filler", 2],
+  ["modify", 10], ["question", 9], ["note", 4], ["confirm", 4], ["cancel", 3], ["greeting", 3], ["filler", 2], ["correct", 2], ["subset_variant", 2],
 ];
 const BG_PREFIX = ["", "искам", "ще искам", "дайте ми", "може ли", "бих искал", "бих искала", "за мен", "ще взема", "ще вземем", "донесете ни", "за масата", "искаме", "аз ще взема", "може ли да ни донесете", "моля", "ще поръчам", "ще си поръчам", "дай", "донеси ми", "може ли да получа", "ще пием", "за начало", "ще ядем", "нека да е"];
 const EN_PREFIX = ["", "i want", "i'd like", "can i get", "give me", "we'll have", "could we get", "i'll have", "can we have", "let me get", "we would like", "i'll take", "bring us", "for the table", "may i have", "we'll take", "get me", "i would like", "let's do"];

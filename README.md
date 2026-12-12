@@ -73,6 +73,7 @@ npm test                         # typecheck + all tests
 npm run train                    # retrain from menu/menu.json → model/nlu.json + docs/eval-report.md (~1 min, CPU only)
 npx tsx scripts/parse.ts "две бири" "още една"   # try utterances in the terminal
 npx tsx scripts/eval-family.ts remove            # print held-out failures for one case family
+npx tsx scripts/complex.ts ses                   # run the complex-request suite (optionally one id prefix), show failures
 npm run build && npm run preview # production build in dist/
 npm run screenshots              # regenerate docs/screens (needs Chrome/Chromium; CHROME_PATH to override)
 ```
