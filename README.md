@@ -86,7 +86,7 @@ npm run screenshots              # regenerate docs/screens (needs Chrome/Chromiu
 ### Deploy (GitHub Actions)
 
 - `.github/workflows/ci.yml` — on every PR/push: typecheck, tests, build; and a second job that retrains from scratch, enforces the quality bar (intent ≥ 92%, exact match ≥ 80%, item-set F1 ≥ 90%), re-runs the suite on the fresh model, posts the eval report to the job summary and uploads the model as an artifact.
-- `.github/workflows/pages.yml` — on push to `main`: retrain, test, build with base path `/berta/` and publish to GitHub Pages.
+- `.github/workflows/pages.yml` — on push to the default branch (`master`): retrain, test, build with base path `/berta/` and publish to GitHub Pages.
 - One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site then appears at `https://<user>.github.io/berta/`.
 
 ### Project layout
@@ -154,7 +154,7 @@ npm run dev        # http://localhost:5173 — за микрофона полз�
 ### Публикуване
 
 - `ci.yml` — тестове и build при всеки PR; отделна задача преобучава модела и проверява минималното качество.
-- `pages.yml` — при push в `main` преобучава, тества и публикува в GitHub Pages.
+- `pages.yml` — при push в основния клон (`master`) преобучава, тества и публикува в GitHub Pages.
 - Еднократно: **Settings → Pages → Source: GitHub Actions**. Сайтът е на `https://<user>.github.io/berta/`.
 
 ### Ограничения
