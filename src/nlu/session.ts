@@ -89,12 +89,17 @@ export class OrderSession {
         const open = [...this.order.lines].reverse().find((x) => x.itemId === line.itemId && x.needsVariant);
         if (open && (!(l as ParsedLine).qtyExplicit || line.qty >= open.qty)) {
           open.variant = line.variant; delete open.needsVariant;
+          if ((l as ParsedLine).sizeExplicit && line.size) open.size = line.size;
           const extra = (l as ParsedLine).qtyExplicit ? line.qty - open.qty : 0;
           record.push({ ...open });
           if (extra <= 0) return;
           line.qty = extra;
         } else if (open && line.qty < open.qty) {
           open.qty -= line.qty;
+        } else if (!open && !(l as ParsedLine).qtyExplicit && p.tokens.length <= 3 && !line.removals.length && !line.extras.length && !line.subs.length) {
+          // "сливова" / "газирана" right after "една ракия" / "четири чаши вода"
+          const prev = this.lastLine(line.itemId);
+          if (prev) { prev.variant = line.variant; if ((l as ParsedLine).sizeExplicit && line.size) prev.size = line.size; record.push({ ...prev }); return; }
         }
       }
       if (line.needsVariant) {
@@ -151,13 +156,20 @@ export class OrderSession {
       case "remove": {
         this.touch(ev);
         const refs = [...p.removeRefs, ...p.lines];
-        const hasFloat = p.floating.removals.length > 0;
+        const hasFloat = p.floating.removals.length > 0 || !!p.floating.dropNotes?.length;
         if (hasFloat && p.lines.length) { changed = this.modify(p, ev) || changed; break; }
         if (!refs.length && hasFloat) { changed = this.modify(p, ev) || changed; break; }
         if (!refs.length) {
-          const last = this.order.lines[this.order.lines.length - 1];
+          const g = p.pronoun;
+          const fits = (l: Line) => { if (!g || g === "any") return true; const gi = this.cat.item(l.itemId).gender; return g === "f" ? gi === "f" : g === "m" ? gi === "m" || gi === "n" : gi === "pl" || l.qty > 1; };
+          const last = [...this.order.lines].reverse().find(fits) ?? this.lastLine();
           if (!last) { ev.push({ bg: "Няма какво да махна.", en: "There's nothing to remove." }); break; }
-          this.order.lines.pop(); changed = true;
+          if (p.danglingQty && p.danglingQty.n < last.qty) {
+            last.qty -= p.danglingQty.n; changed = true;
+            ev.push({ bg: "Махнах " + p.danglingQty.n + "× " + this.cat.itemName(last.itemId, "bg") + ".", en: "Removed " + p.danglingQty.n + "× " + this.cat.itemName(last.itemId, "en") + "." });
+            break;
+          }
+          this.order.lines.splice(this.order.lines.indexOf(last), 1); changed = true;
           ev.push({ bg: "Махнах: " + this.describe(last, "bg") + ".", en: "Removed: " + this.describe(last, "en") + "." });
           break;
         }
@@ -210,7 +222,22 @@ export class OrderSession {
       default: {
         this.touch(ev);
         const rec: Line[] = [];
-        for (const l of p.lines) add(l, rec);
+        for (const l of p.lines) {
+          if (l.definite && !l.qtyExplicit && (l.sizeExplicit || l.notes.length || l.removals.length || l.extras.length || l.subs.length)) {
+            const hit = this.findLines(l)[0];
+            if (hit) {
+              if (l.sizeExplicit && l.size) hit.size = l.size;
+              for (const n of l.notes) if (!hit.notes.includes(n)) hit.notes.push(n);
+              for (const r of l.removals) if (!hit.removals.includes(r)) hit.removals.push(r);
+              for (const e of l.extras) if (!hit.extras.some((x) => x.id === e.id)) hit.extras.push({ ...e });
+              for (const x of l.subs) if (!hit.subs.some((y) => y.from === x.from)) hit.subs.push({ ...x });
+              changed = true;
+              ev.push({ bg: "Променено: " + this.describe(hit, "bg") + ".", en: "Updated: " + this.describe(hit, "en") + "." });
+              continue;
+            }
+          }
+          add(l, rec);
+        }
         if (p.removeRefs.length) changed = this.removeRefs(p.removeRefs, ev) || changed;
         if (p.replaces.length) { changed = this.apply({ ...p, act: "replace", lines: [], removeRefs: [] }).changed || changed; }
         if (!p.lines.length && p.danglingQty) {
@@ -226,6 +253,7 @@ export class OrderSession {
         if (fl.removals.length || fl.extras.length || fl.notes.length || fl.subs.length || fl.sizeTokens) {
           changed = this.modify({ ...p, lines: [] }, ev) || changed;
         }
+        if (p.question) ev.push(this.answer(p));
         break;
       }
     }
@@ -324,10 +352,38 @@ export class OrderSession {
   }
 
   /** Apply modifiers to existing lines. */
+  /** The line most recently added (optionally of one item). */
+  lastLine(itemId?: string): Line | undefined {
+    const ok = (l: Line) => !itemId || l.itemId === itemId;
+    for (let k = this.lastAdded.length - 1; k >= 0; k--) {
+      const a = this.lastAdded[k];
+      if (!ok(a)) continue;
+      const hit = [...this.order.lines].reverse().find((l) => l.uid === a.uid) ?? [...this.order.lines].reverse().find((l) => l.itemId === a.itemId && l.variant === a.variant);
+      if (hit) return hit;
+    }
+    return [...this.order.lines].reverse().find(ok);
+  }
+
   private modify(p: Parse, ev: Ev[]): boolean {
     let changed = false;
     const fl = p.floating;
     const targets: Line[] = [];
+    if (p.setQty) {
+      const n = p.lines[0]?.qty ?? p.danglingQty?.n;
+      if (!n) return false;
+      if (p.lines.length) {
+        const hits = this.findLines(p.lines[0]);
+        if (!hits.length) { const nl = stripLine(p.lines[0]); nl.uid = newUid(); this.order.lines.push(nl); this.lastAdded = [{ ...nl }]; ev.push({ bg: "Добавих: " + this.describe(nl, "bg") + ".", en: "Added: " + this.describe(nl, "en") + "." }); return true; }
+        hits[0].qty = n; for (const h of hits.slice(1)) this.order.lines.splice(this.order.lines.indexOf(h), 1);
+        ev.push({ bg: "Променено: " + this.describe(hits[0], "bg") + ".", en: "Updated: " + this.describe(hits[0], "en") + "." });
+        return true;
+      }
+      const last = this.lastLine();
+      if (!last) return false;
+      last.qty = n;
+      ev.push({ bg: "Променено: " + this.describe(last, "bg") + ".", en: "Updated: " + this.describe(last, "en") + "." });
+      return true;
+    }
     for (const pl of p.lines) {
       const hits = this.findLines(pl);
       if (!hits.length) {
@@ -344,6 +400,8 @@ export class OrderSession {
         this.order.lines.splice(this.order.lines.indexOf(target) + 1, 0, part);
         target = part;
       }
+      for (const e of pl.extras) { const ri = target.removals.indexOf(e.id); if (ri >= 0) { target.removals.splice(ri, 1); e.qty = 0; } }
+      pl.extras = pl.extras.filter((e) => e.qty > 0);
       for (const r of pl.removals) { const xi = target.extras.findIndex((x) => x.id === r); if (xi >= 0) target.extras.splice(xi, 1); else if (!target.removals.includes(r)) target.removals.push(r); }
       for (const e of pl.extras) { const x = target.extras.find((y) => y.id === e.id); if (x) x.qty = Math.max(x.qty, e.qty); else target.extras.push({ ...e }); }
       for (const s of pl.subs) if (!target.subs.some((y) => y.from === s.from)) target.subs.push({ ...s });
@@ -353,9 +411,16 @@ export class OrderSession {
       targets.push(target);
       changed = true;
     }
+    for (const n of fl.dropNotes ?? []) {
+      const oi = this.order.notes.indexOf(n);
+      if (oi >= 0) { this.order.notes.splice(oi, 1); changed = true; }
+      const t = [...this.order.lines].reverse().find((l) => l.notes.includes(n));
+      if (t) { t.notes.splice(t.notes.indexOf(n), 1); changed = true; targets.push(t); }
+    }
     const hasFl = fl.removals.length || fl.extras.length || fl.notes.length || fl.subs.length || fl.sizeTokens;
     if (hasFl) {
-      const pool = targets.length ? targets : fl.all ? this.order.lines : [];
+      const catPool = fl.category ? this.order.lines.filter((l) => fl.category!.includes(this.cat.item(l.itemId).cat)) : [];
+      const pool = targets.length ? targets : catPool.length ? catPool : fl.all ? this.order.lines : [];
       const last = this.order.lines[this.order.lines.length - 1];
       const pick = (pred: (l: Line) => boolean): Line[] => {
         if (pool.length) return pool.filter(pred);
@@ -389,14 +454,23 @@ export class OrderSession {
         for (const t of ts) if (dropOrRemove(t, r)) { changed = true; targets.push(t); }
       }
       for (const e of fl.extras) {
-        const ts = pick((l) => this.cat.item(l.itemId).extras.some((x) => x.id === e.id));
-        for (const t of ts) { const x = t.extras.find((y) => y.id === e.id); if (x) x.qty = Math.max(x.qty, e.qty); else t.extras.push({ ...e }); changed = true; targets.push(t); }
+        const ts = pick((l) => this.cat.item(l.itemId).extras.some((x) => x.id === e.id) || l.removals.includes(e.id));
+        for (const t of ts) {
+          const ri = t.removals.indexOf(e.id);
+          if (ri >= 0) { t.removals.splice(ri, 1); changed = true; targets.push(t); continue; }
+          const x = t.extras.find((y) => y.id === e.id); if (x) x.qty = Math.max(x.qty, e.qty); else t.extras.push({ ...e }); changed = true; targets.push(t); }
         if (!ts.length && last) { last.notes.push("text:+ " + this.cat.ingName(e.id, "bg").toLowerCase()); changed = true; targets.push(last); }
       }
-      const noteTargets = pool.length ? pool : last ? [last] : [];
+      for (const sb of fl.subs) {
+        const ts = pick((l) => !!this.cat.item(l.itemId).subs?.from.includes(sb.from) && !l.subs.some((y) => y.from === sb.from));
+        for (const t of ts) { t.subs.push({ ...sb }); changed = true; targets.push(t); }
+      }
+      const lastL = this.lastLine();
+      const noteTargets = pool.length ? pool : p.danglingQty ? pick(() => true) : lastL ? [lastL] : [];
       for (const n of fl.notes) for (const t of noteTargets) if (!t.notes.includes(n)) { t.notes.push(n); changed = true; targets.push(t); }
       if (fl.sizeTokens) {
-        for (const t of noteTargets) {
+        const sizeTargets = pool.length ? pool : p.danglingQty ? pick((l) => !!this.cat.item(l.itemId).sizes?.length) : noteTargets;
+        for (const t of sizeTargets) {
           const it = this.cat.item(t.itemId);
           const s = this.cat.linkSize(fl.sizeTokens, it.id, 0.85);
           if (s) { t.size = s.alias.sizeId; changed = true; targets.push(t); }

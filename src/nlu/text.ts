@@ -23,6 +23,8 @@ export function normalizeText(s: string): string {
   t = t.replace(/ѝ/g, "и").replace(/ё/g, "йо");
   t = t.replace(/\p{L}+/gu, (w) => fixHomoglyphs(w));
   t = t.replace(/(\d),(\d)/g, "$1.$2");
+  // Latin-typed Bulgarian: kebap4eta -> kebapcheta, 6opska -> shopska, golqma -> golyama
+  t = t.replace(/[a-z0-9]*[a-z][a-z0-9]*/g, (w) => /\d/.test(w) || w.includes("q") ? w.replace(/(?<=[a-z])4|4(?=[a-z]{2})/g, "ch").replace(/(?<=[a-z])6|6(?=[a-z]{2})/g, "sh").replace(/q(?!u)/g, "ya") : w);
   // 2x, 2 х, 2бр., 2 броя, 2 pcs  -> 2
   t = t.replace(/(\d+(?:\.\d+)?)\s*(?:x|х|бр\.?|броя|брой|pcs|pieces)(?=$|[\s,.!?;])/g, "$1 ");
   // x2 / х2 -> 2
