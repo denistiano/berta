@@ -6,7 +6,7 @@ Training data is synthetic, generated from `menu/menu.json`. The held-out set co
 
 | Metric | Held-out | Train (2k sample) |
 | --- | --- | --- |
-| Intent accuracy | 98.5% | 98.9% |
+| Intent accuracy | 98.5% | 98.7% |
 | Slot span F1 (exact span + type) | 96.2% | 99.3% |
 | Slot precision / recall | 96.0% / 96.4% | |
 | Token accuracy | 98.2% | 99.8% |
