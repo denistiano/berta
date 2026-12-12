@@ -3,3 +3,5 @@ dist/
 *.log
 .DS_Store
 test-results/
+.e2e-profile/
+.e2e-silence.wav

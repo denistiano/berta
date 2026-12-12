@@ -40,7 +40,7 @@ The complete list of case families and the `tests/cases.ts` suite is in [docs/or
 ### How it works
 
 ```
-mic (Web Speech API, bg-BG/en-US) or keyboard
+mic (on-device Whisper, or the browser's Web Speech API) or keyboard
   → normalise (homoglyphs, numbers, Cyrillic/Latin skeletons)
   → intent classifier   (multinomial logistic regression, hashed char n-grams + cue features)
   → slot tagger         (token logistic regression + learned BIO transitions, Viterbi decoding)
@@ -61,10 +61,44 @@ Needs Node.js 20+ (Arch: `sudo pacman -S nodejs npm`).
 ```bash
 git clone https://github.com/denistiano/berta && cd berta
 npm install
-npm run dev        # http://localhost:5173 — use Chrome/Edge for the microphone
+npm run dev        # http://localhost:5173 — the microphone works in Chrome, Edge, Brave, Firefox, Safari
 ```
 
-The microphone uses the browser's speech recognition (Chrome, Edge, Safari; Chrome sends the audio to Google's recogniser, so it needs a connection). Typing works everywhere, and all language understanding runs locally. Allow the microphone when asked; `localhost` counts as a secure origin.
+### Voice input
+
+Two speech engines, chosen automatically (the ⚙ next to the mic overrides it):
+
+| Engine | Where it works | Notes |
+|---|---|---|
+| **On-device Whisper** (default everywhere except Google Chrome / Edge / Safari) | any modern browser with a microphone: Chromium, Brave, Opera, Vivaldi, Firefox, Chrome, Edge, Safari 16.4+ | runs in a Web Worker with transformers.js + ONNX Runtime Web (WebGPU if available, otherwise multi-threaded WASM on the CPU). Audio never leaves the device. The model is downloaded once from the Hugging Face hub (~225 MB for *small*, ~760 MB for *large-v3-turbo*) and kept in the browser cache; a progress bar shows the download. |
+| **Browser speech service** (Web Speech API) | Google Chrome, Microsoft Edge, Safari | instant, but sends audio to Google/Microsoft/Apple. If it errors (`network`, `service-not-allowed`, ...) or hears nothing while audio was clearly present, Berta switches to Whisper automatically and re-uses the audio it already recorded. |
+
+Why this exists: Chromium builds other than Google Chrome (Chromium, Brave, Opera, Vivaldi, Arch's `chromium`) expose `webkitSpeechRecognition` but ship no Google speech keys, so it silently returns nothing or fails with `network`; Firefox has no implementation at all. Berta v0.1 also set `recognition.phrases` for menu biasing, which makes current Chrome abort every session with `phrases-not-supported`. That is removed.
+
+Tap the mic (or press Space), speak, and stop talking: recording auto-stops after ~1.3 s of silence (or tap again). Clear messages are shown for: microphone blocked, no microphone, microphone busy, insecure origin (needs https:// or localhost), model download failed, nothing heard.
+
+Whisper model choice (CPU, 8 cores, 5-8 s Bulgarian/English order clips; see `scripts/voice-e2e.mjs`):
+
+| Model | Download | Time after you stop talking | Bulgarian word error (TTS clips) |
+|---|---|---|---|
+| whisper-base (q8) | 74 MB | ~1.5 s | 76 % (unusable) |
+| **whisper-small (q4 encoder + q8 decoder), default** | ~225 MB | ~4-5 s | ~40 %, but the menu-aware clean-up (`src/voice/asrFix.ts`) repairs menu words and every test order comes out right |
+| whisper-large-v3-turbo (q4) | ~760 MB | ~20 s on CPU (fast with WebGPU) | ~19 % |
+
+Pick *large-v3-turbo* in ⚙ if you have a GPU / WebGPU. Whisper output is cleaned (Russian-style spellings like "классически", split/glued menu words like "за горка" → "загорка", "бобчорба" → "боб чорба", silence hallucinations) before the parser sees it. The page registers a tiny service worker (`public/coi-sw.js`) that makes it cross-origin isolated so WASM can use several threads (about 2.8x faster); it is skipped if unsupported.
+
+Typing works everywhere. All language understanding runs locally. Allow the microphone when asked; `localhost` counts as a secure origin.
+
+#### Testing the voice path
+
+```bash
+npm test                                   # includes tests/voice.test.ts: resampling, auto-stop state machine, ASR clean-up, Whisper transcripts -> order
+npm run build && npm run test:voice        # real Chromium + fake microphone fed from tests/fixtures/audio/*.wav + the real Whisper model (downloads it once); asserts the resulting order
+node scripts/voice-e2e.mjs --engine auto --spoof-chrome tests/fixtures/audio/bg1_kalina.wav   # Web Speech fails headless -> automatic Whisper fallback
+```
+![voice order](docs/screens-voice/voice-bg1_kalina.png)
+
+A manual GitHub Actions job (**Voice e2e**, `workflow_dispatch`) runs the same thing in CI.
 
 Other commands:
 
@@ -104,7 +138,7 @@ docs/                 design, bertsonify analysis, order cases, eval report, scr
 
 ### Known limitations
 
-- Speech recognition comes from the browser: not available in Firefox, and in Chrome it is online. Berta re-ranks the recogniser's alternatives with the parser and biases it with menu phrases where the browser supports it.
+- Whisper needs a one-time model download (225 MB) and is slower on CPU (~5 s per order); the browser speech service is faster but online and Chrome/Edge/Safari only. Bulgarian accuracy of the small model is moderate; the large-v3-turbo option is much better but needs a GPU to be quick.
 - Understands ordering language, not open conversation; anything off-menu is kept as “not on the menu” rather than guessed.
 - Training data is synthetic; real waiter/guest transcripts would be the next big step for robustness. Numbers above are on held-out synthetic templates plus a 190-test hand-written suite, not on field recordings.
 - Bulgarian morphology is handled by suffix rules and aliases, not a full morphological analyser; rare forms may need an alias in the menu.
@@ -131,7 +165,7 @@ docs/                 design, bertsonify analysis, order cases, eval report, scr
 
 ### Как работи
 
-Разпознаване на говор в браузъра (Web Speech API, `bg-BG`) или клавиатура → нормализация → класификатор на намерението (логистична регресия) → BIO тагер с Витерби → свързване с менюто (размито, с отчитане на окончанията) → граматика на поръчката → диалогова сесия → JSON и бон. Данните за обучение се генерират от самото меню. Резултати върху непознати шаблони: намерение 98,5%, слотове F1 96,2%, пълно съвпадение на поръчката 97,3%; 190/190 теста минават.
+Разпознаване на говор (Whisper на устройството или Web Speech API на браузъра) или клавиатура → нормализация → класификатор на намерението (логистична регресия) → BIO тагер с Витерби → свързване с менюто (размито, с отчитане на окончанията) → граматика на поръчката → диалогова сесия → JSON и бон. Данните за обучение се генерират от самото меню. Резултати върху непознати шаблони: намерение 98,5%, слотове F1 96,2%, пълно съвпадение на поръчката 97,3%; 190/190 теста минават.
 
 ### Стартиране локално
 
@@ -140,10 +174,23 @@ docs/                 design, bertsonify analysis, order cases, eval report, scr
 ```bash
 git clone https://github.com/denistiano/berta && cd berta
 npm install
-npm run dev        # http://localhost:5173 — за микрофона ползвайте Chrome или Edge
+npm run dev        # http://localhost:5173 — микрофонът работи в Chrome, Edge, Brave, Firefox, Safari
 ```
 
-Разрешете микрофона при поискване. Писането работи във всеки браузър; разбирането на езика е изцяло локално (разпознаването на говор в Chrome минава през Google и иска интернет).
+### Глас
+
+Два двигателя за говор, избират се автоматично (⚙ до микрофона за ръчна промяна):
+
+- **Whisper на устройството** — работи във всеки модерен браузър (Chromium, Brave, Opera, Vivaldi, Firefox, Chrome, Edge, Safari). Изпълнява се в Web Worker (WebGPU, а иначе WASM на процесора); звукът не напуска устройството. Моделът се тегли еднократно от Hugging Face (~225 MB за *small*, ~760 MB за *large-v3-turbo*), пази се в кеша на браузъра и има лента за напредъка.
+- **Гласова услуга на браузъра** (Web Speech API) — само Google Chrome, Edge и Safari; праща звука към Google/Microsoft/Apple. При грешка или ако не чуе нищо, докато звукът е имало, Берта автоматично превключва на Whisper със същия запис.
+
+Защо: Chromium без ключовете на Google (Chromium, Brave, Opera, Vivaldi, Arch `chromium`) показва `webkitSpeechRecognition`, но той не връща нищо или дава `network`; Firefox го няма. Освен това старата версия задаваше `recognition.phrases`, от което Chrome прекъсваше всяка сесия с `phrases-not-supported` — премахнато.
+
+Натиснете микрофона (или интервал), говорете и млъкнете — записът спира сам след ~1,3 сек тишина. Има ясни съобщения при блокиран/липсващ/зает микрофон, незащитен адрес (нужен е https:// или localhost), неуспешно изтегляне на модела и при „не чух нищо“.
+
+Тестове: `npm test` (в т.ч. `tests/voice.test.ts`), `npm run build && npm run test:voice` (истински Chromium с фалшив микрофон от WAV файлове и истинския Whisper модел).
+
+Разрешете микрофона при поискване. Писането работи във всеки браузър; разбирането на езика е изцяло локално.
 
 ### Промяна на менюто и преобучение
 
@@ -159,7 +206,7 @@ npm run dev        # http://localhost:5173 — за микрофона полз�
 
 ### Ограничения
 
-- Гласът зависи от браузъра: няма го във Firefox, а в Chrome е онлайн.
+- Whisper иска еднократно теглене на модела (225 MB) и на процесор отнема ~5 сек за поръчка; услугата на браузъра е по-бърза, но е онлайн и само за Chrome/Edge/Safari. Точността на *small* за български е умерена (меню думите се поправят автоматично); *large-v3-turbo* е много по-точен, но иска GPU.
 - Разбира поръчки, не свободен разговор; ястия извън менюто не се познават, а се маркират.
 - Обучението е върху синтетични данни; истински записи от ресторант биха го подобрили най-много.
 - Българската морфология е с правила за окончания и синоними, не с пълен морфологичен анализатор.
