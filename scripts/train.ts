@@ -43,3 +43,11 @@ const report = "# Berta evaluation report\n\n" +
   "## Sample of held-out failures\n\n" + (fails || "None.") + "\n";
 writeFileSync(resolve(root, "docs/eval-report.md"), report);
 console.log("[train] wrote docs/eval-report.md");
+
+// Quality gate used by CI (BERTA_CHECK=1): the bar from docs/design.md.
+if (process.env.BERTA_CHECK) {
+  const bar = { intentAccuracy: 0.92, exactMatch: 0.8, itemSetF1: 0.9 } as const;
+  const bad = (Object.keys(bar) as (keyof typeof bar)[]).filter((k) => (file.metrics as Record<string, number>)[k] < bar[k]);
+  if (bad.length) { console.error("[train] quality bar FAILED: " + bad.map((k) => k + "=" + (file.metrics as Record<string, number>)[k] + " < " + bar[k]).join(", ")); process.exit(1); }
+  console.log("[train] quality bar passed");
+}
