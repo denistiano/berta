@@ -1,0 +1,25 @@
+name: Voice e2e (manual)
+
+# Real Chromium + fake microphone + the real Whisper model (downloaded from the Hugging Face hub).
+# Slow and network-heavy, so it only runs on demand.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Whisper model (small | turbo)"
+        default: small
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - run: BASE_PATH=/berta/ npm run build
+      - run: node scripts/voice-e2e.mjs --model "${{ inputs.model }}"

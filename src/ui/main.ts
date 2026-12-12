@@ -5,14 +5,17 @@ import { createBerta, toOrderJSON, renderTicket as ticketText, type Lang, type L
 import type { ModelFile } from "../nlu/model";
 import type { Parse } from "../nlu/parser";
 import { t, EXAMPLES } from "./i18n";
-import { Mic, speechSupported } from "./speech";
+import { VoiceController, type VoiceState, type EnginePref, type Engine } from "../voice/controller";
+import { AsrFixer, isHallucination } from "../voice/asrFix";
+import { WHISPER_MODELS, type WhisperModelId } from "../voice/whisperModels";
+import { WhisperClient } from "../voice/whisper";
 
 const menu = menuJson as unknown as Menu;
 const model = modelJson as unknown as ModelFile;
 const berta = createBerta(menu, model);
 const cat = berta.catalog;
 const session = berta.session();
-const mic = new Mic();
+const asrFix = new AsrFixer(menu);
 
 interface Msg { role: "user" | "bot"; text: string; reply?: { bg: string; en: string }; chips?: string[]; act?: string }
 const state = {
@@ -22,13 +25,13 @@ const state = {
   query: "",
   messages: [] as Msg[],
   interim: "",
-  listening: false,
+  settingsOpen: false,
+  modelCached: false,
   editing: null as string | null,
   ticketOpen: false,
   ticketView: "ticket" as "ticket" | "json",
   ticketNo: Number(localStorage.getItem("berta.ticketNo") || "1"),
   table: localStorage.getItem("berta.table") || "4",
-  micError: "",
 };
 
 // restore an unfinished order
@@ -37,6 +40,15 @@ try {
   if (saved && Array.isArray(saved.lines)) session.order = saved;
 } catch { /* ignore */ }
 const persist = () => { localStorage.setItem("berta.order", JSON.stringify(session.order)); localStorage.setItem("berta.lang", state.lang); };
+
+const voice = new VoiceController({
+  onState: (v) => onVoiceState(v),
+  onText: (alts, engine) => onVoiceText(alts, engine),
+}, {
+  engine: (localStorage.getItem("berta.engine") as EnginePref) || "auto",
+  model: (localStorage.getItem("berta.whisperModel") as WhisperModelId) || "small",
+});
+(window as any).__bertaVoice = voice; // handy for debugging / e2e tests
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const money = (x: number) => x.toFixed(2).replace(".", state.lang === "bg" ? "," : ".") + " €";
@@ -99,27 +111,109 @@ function renderMenu() {
 // ---------------- conversation ----------------
 function renderTalk() {
   const L = state.lang;
-  const supported = speechSupported();
+  const v = voice.state;
+  const supported = !!navigator.mediaDevices?.getUserMedia || VoiceController.webSpeechAvailable();
+  const listening = v.phase === "listening";
   const msgs = [{ role: "bot", text: t("welcome", L) } as Msg, ...state.messages];
   let log = msgs.map((m) => {
     if (m.role === "user") return '<div class="msg user"><div class="bubble">' + esc(m.text) + '</div>' + (m.chips?.length ? '<div class="parsed">' + m.chips.join("") + '</div>' : '') + '</div>';
     const txt = m.reply ? m.reply[L] : m.text;
     return '<div class="msg bot"><div class="avatar">B</div><div class="bubble">' + esc(txt) + '</div></div>';
   }).join("");
-  if (state.interim) log += '<div class="msg user interim"><div class="bubble">' + esc(state.interim) + '<span class="dots"><i></i><i></i><i></i></span></div></div>';
+  if (v.phase === "transcribing") log += '<div class="msg user interim"><div class="bubble">' + t("transcribing", L) + '<span class="dots"><i></i><i></i><i></i></span></div></div>';
+  else if (state.interim) log += '<div class="msg user interim"><div class="bubble">' + esc(state.interim) + '<span class="dots"><i></i><i></i><i></i></span></div></div>';
   $("#talk").innerHTML =
     '<div class="pane-head"><h2>' + t("talk", L) + '</h2><span class="hint">' + (L === "bg" ? "bg-BG" : "en-US") + '</span></div>' +
     '<div class="log" id="log">' + log + '</div>' +
     '<div class="composer">' +
       '<div class="examples"><span>' + t("tryThese", L) + ':</span>' + EXAMPLES[L].map((e) => '<button class="ex" data-action="say" data-text="' + esc(e) + '">' + esc(e) + '</button>').join("") + '</div>' +
       '<div class="mic-row">' +
-        '<button id="mic" class="mic ' + (state.listening ? "live" : "") + '" data-action="mic" ' + (supported ? "" : "disabled") + ' aria-label="' + t(state.listening ? "tapToStop" : "tapToTalk", L) + '">' + micSvg() + '</button>' +
-        '<div class="mic-label">' + (state.listening ? '<b>' + t("listening", L) + '</b>' : supported ? t("tapToTalk", L) : '<span class="warn">' + t("noSpeech", L) + '</span>') + (state.micError ? '<div class="warn">' + esc(state.micError) + '</div>' : '') + '</div>' +
+        '<button id="mic" class="mic ' + (listening ? "live " : "") + (v.phase === "transcribing" ? "busy" : "") + '" data-action="mic" ' + (supported ? "" : "disabled") + ' aria-label="' + t(listening ? "tapToStop" : "tapToTalk", L) + '" style="--lvl:' + levelScale(v.level) + '">' + micSvg() + '</button>' +
+        '<div class="mic-label" id="mic-label">' + micLabel(supported) + '</div>' +
+        '<button class="gear" data-action="settings" aria-expanded="' + state.settingsOpen + '" title="' + t("voiceSettings", L) + '" aria-label="' + t("voiceSettings", L) + '">⚙</button>' +
       '</div>' +
+      (state.settingsOpen ? settingsPanel() : '') +
       '<form id="form" class="input-row"><input id="text" autocomplete="off" placeholder="' + t("placeholder", L) + '"><button class="send" type="submit">' + t("send", L) + ' ↵</button></form>' +
     '</div>';
   const el = $("#log"); el.scrollTop = el.scrollHeight;
 }
+function levelScale(l: number) { return Math.min(1, Math.sqrt(l) * 4).toFixed(2); }
+
+function engineName(e: Engine) {
+  const L = state.lang;
+  if (e === "webspeech") return t("engineWeb", L);
+  const d = voice.state.device ? " · " + (voice.state.device === "webgpu" ? "WebGPU" : "CPU") : "";
+  return "Whisper " + voice.settings.model + d;
+}
+
+function micLabel(supported: boolean): string {
+  const L = state.lang, v = voice.state;
+  let main: string;
+  if (!supported) main = '<span class="warn">' + t("noMicApi", L) + '</span>';
+  else if (v.phase === "listening") main = '<b>' + t("listening", L) + '</b> <span class="meter"><i style="transform:scaleX(' + levelScale(v.level) + ')"></i></span>';
+  else if (v.phase === "transcribing") main = '<b>' + t("transcribing", L) + '</b>';
+  else if (v.phase === "starting") main = '<b>' + t("micStarting", L) + '</b>';
+  else main = t("tapToTalk", L);
+  let sub = '<div class="engine">' + t("engine", L) + ': ' + esc(engineName(v.engine)) + '</div>';
+  if (v.modelProgress != null) {
+    const mb = v.modelBytes && v.modelBytes.total ? ' · ' + Math.round(v.modelBytes.loaded / 1e6) + ' / ' + Math.round(v.modelBytes.total / 1e6) + ' MB' : '';
+    sub += '<div class="dl"><span>' + t(v.modelBytes && v.modelBytes.total && v.modelBytes.loaded >= v.modelBytes.total ? "modelInit" : "modelDownloading", L) + mb + '</span><div class="bar"><i style="width:' + Math.round((v.modelProgress || 0) * 100) + '%"></i></div></div>';
+  }
+  if (v.notice === "fallback") sub += '<div class="note-ok">' + t("fallbackNotice", L) + '</div>';
+  if (v.error) sub += '<div class="warn" role="alert">' + esc(errorText(v.error.code, v.error.detail)) + '</div>';
+  return main + sub;
+}
+
+function errorText(code: string, detail?: string) {
+  const L = state.lang;
+  const k = ("err_" + code.replace(/-/g, "_")) as any;
+  try { const s = t(k, L); if (s) return s + (code === "engine-failed" || code === "model-failed" ? (detail ? " (" + detail.slice(0, 120) + ")" : "") : ""); } catch { /* fallthrough */ }
+  return t("speechError", L) + (detail ? " (" + detail + ")" : "");
+}
+
+function settingsPanel() {
+  const L = state.lang, s = voice.settings;
+  const webOk = VoiceController.webSpeechAvailable();
+  const opt = (name: string, val: string, cur: string, label: string, dis = false) =>
+    '<label class="opt ' + (dis ? "dis" : "") + '"><input type="radio" name="' + name + '" value="' + val + '" ' + (cur === val ? "checked" : "") + (dis ? " disabled" : "") + '> ' + label + '</label>';
+  return '<div class="voice-settings" id="voice-settings">' +
+    '<div class="vs-row"><b>' + t("engine", L) + '</b>' +
+      opt("engine", "auto", s.engine, t("engineAuto", L)) +
+      opt("engine", "whisper", s.engine, t("engineWhisper", L)) +
+      opt("engine", "webspeech", s.engine, t("engineWeb", L) + (webOk ? "" : " — " + t("notInBrowser", L)), !webOk) +
+    '</div>' +
+    '<div class="vs-row"><b>' + t("whisperModel", L) + '</b>' +
+      (Object.keys(WHISPER_MODELS) as WhisperModelId[]).map((id) => opt("wmodel", id, s.model, esc(WHISPER_MODELS[id].label[L]))).join("") +
+    '</div>' +
+    '<div class="vs-row small">' + (voice.state.modelReady ? '✓ ' + t("modelReady", L) + ' (' + esc(engineName("whisper")) + ')' : state.modelCached ? '✓ ' + t("modelCached", L) : t("modelNotYet", L)) +
+      (voice.state.modelReady || voice.state.modelProgress != null ? '' : ' <button class="link" data-action="preload">' + t("downloadNow", L) + '</button>') + '</div>' +
+    '<div class="vs-row small muted">' + t("voicePrivacy", L) + '</div>' +
+  '</div>';
+}
+
+function onVoiceState(v: VoiceState) {
+  state.interim = v.interim;
+  // level-only updates: patch the meter instead of re-rendering the whole pane
+  const meter = document.querySelector(".meter i") as HTMLElement | null;
+  const btn = document.getElementById("mic");
+  const sig = v.phase + "|" + v.engine + "|" + (v.modelProgress == null ? "" : Math.round(v.modelProgress * 200)) + "|" + v.modelReady + "|" + (v.error?.code ?? "") + "|" + v.notice + "|" + v.interim + "|" + v.device;
+  if (sig === lastVoiceSig && meter) {
+    meter.style.transform = "scaleX(" + levelScale(v.level) + ")";
+    btn?.style.setProperty("--lvl", levelScale(v.level));
+    return;
+  }
+  lastVoiceSig = sig;
+  renderTalk();
+}
+let lastVoiceSig = "";
+
+function onVoiceText(alts: string[], engine: Engine) {
+  const cleaned = alts.map((a) => asrFix.fix(a)).filter((a) => !isHallucination(a));
+  if (!cleaned.length) { voice.state = { ...voice.state, error: { code: "no-speech" } }; renderTalk(); return; }
+  if (engine === "whisper") console.info("[berta] whisper:", alts[0], "→", cleaned[0], voice.state.lastMs + " ms");
+  submit(bestAlternative(cleaned));
+}
+
 function micSvg() {
   return '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 }
@@ -161,17 +255,7 @@ function bestAlternative(alts: string[]): string {
 }
 
 function toggleMic() {
-  if (state.listening) { mic.stop(); return; }
-  state.micError = "";
-  const phrases = menu.items.flatMap((it) => [it.bg, it.en, ...(it.variants ?? []).map((v) => v.bg)]);
-  state.listening = true; state.interim = "";
-  renderTalk();
-  mic.start(state.lang === "bg" ? "bg-BG" : "en-US", phrases, {
-    onInterim: (s) => { state.interim = s; renderTalk(); },
-    onFinal: (alts) => { state.interim = ""; submit(bestAlternative(alts)); },
-    onEnd: () => { state.listening = false; state.interim = ""; renderTalk(); },
-    onError: (code) => { state.listening = false; state.micError = code === "not-allowed" ? t("micDenied", state.lang) : code === "no-speech" ? "" : t("speechError", state.lang) + " (" + code + ")"; renderTalk(); },
-  });
+  voice.toggle(state.lang);
 }
 
 // ---------------- order ----------------
@@ -264,7 +348,7 @@ document.addEventListener("click", (e) => {
   if (!b) { if ((e.target as HTMLElement).classList.contains("modal")) { state.ticketOpen = false; renderTicket(); } return; }
   const a = b.dataset.action!, uid = b.dataset.uid!;
   switch (a) {
-    case "lang": state.lang = b.dataset.lang as Lang; if (state.listening) mic.stop(); persist(); shell(); return;
+    case "lang": state.lang = b.dataset.lang as Lang; if (voice.state.phase === "listening") voice.stop(); persist(); shell(); return;
     case "tab": state.tab = b.dataset.tab as typeof state.tab; renderTabs(); return;
     case "cat": state.category = b.dataset.cat!; renderMenu(); return;
     case "add": {
@@ -274,6 +358,8 @@ document.addEventListener("click", (e) => {
     }
     case "say": submit(b.dataset.text!); return;
     case "mic": toggleMic(); return;
+    case "settings": state.settingsOpen = !state.settingsOpen; if (state.settingsOpen) WhisperClient.isCached(voice.settings.model).then((c) => { state.modelCached = c; renderTalk(); }); renderTalk(); return;
+    case "preload": voice.preload().catch(() => {}); return;
     case "inc": session.edit(uid, (l) => l.qty++); break;
     case "dec": session.edit(uid, (l) => l.qty--); break;
     case "del": session.edit(uid, (l) => (l.qty = 0)); break;
@@ -309,6 +395,16 @@ document.addEventListener("submit", (e) => {
   const v = inp.value; inp.value = "";
   submit(v);
   ($("#text") as HTMLInputElement)?.focus();
+});
+document.addEventListener("change", (e) => {
+  const el = e.target as HTMLInputElement;
+  if (el.name === "engine") { localStorage.setItem("berta.engine", el.value); voice.configure({ engine: el.value as EnginePref }); }
+  if (el.name === "wmodel") { localStorage.setItem("berta.whisperModel", el.value); voice.configure({ model: el.value as WhisperModelId }); WhisperClient.isCached(el.value as WhisperModelId).then((c) => { state.modelCached = c; renderTalk(); }); }
+});
+// Space bar = push-to-talk toggle when not typing
+document.addEventListener("keydown", (e) => {
+  const tag = (e.target as HTMLElement)?.tagName;
+  if (e.code === "Space" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "BUTTON" && !state.ticketOpen) { e.preventDefault(); toggleMic(); }
 });
 document.addEventListener("input", (e) => {
   const el = e.target as HTMLInputElement;

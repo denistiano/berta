@@ -13,6 +13,24 @@
 </head>
 <body>
   <div id="app"></div>
+  <script>
+    // Cross-origin isolation (faster multi-threaded on-device Whisper) via a header-adding service worker.
+    // Chromium & Firefox only (they support COEP: credentialless); one reload on first visit.
+    (function () {
+      try {
+        if (window.crossOriginIsolated || !window.isSecureContext || !("serviceWorker" in navigator)) return;
+        if (!/Chrome\/|Firefox\//.test(navigator.userAgent) || /CriOS|FxiOS/.test(navigator.userAgent)) return;
+        if (new URLSearchParams(location.search).has("nocoi")) return;
+        navigator.serviceWorker.register("./coi-sw.js").then(function (reg) {
+          var reloaded = sessionStorage.getItem("berta.coiReload");
+          function go() { if (!reloaded) { sessionStorage.setItem("berta.coiReload", "1"); location.reload(); } }
+          if (navigator.serviceWorker.controller) { go(); return; }
+          (reg.installing || reg.waiting || reg.active).addEventListener("statechange", function (e) { if (e.target.state === "activated") go(); });
+          if (reg.active && !reg.installing && !reg.waiting) navigator.serviceWorker.ready.then(go);
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
   <script type="module" src="/src/ui/main.ts"></script>
 </body>
 </html>
