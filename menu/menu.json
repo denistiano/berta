@@ -1,0 +1,3666 @@
+{
+ "restaurant": {
+  "name": "Механа Берта",
+  "nameEn": "Berta Tavern",
+  "currency": "EUR"
+ },
+ "categories": [
+  {
+   "id": "salads",
+   "bg": "Салати",
+   "en": "Salads",
+   "icon": "🥗"
+  },
+  {
+   "id": "soups",
+   "bg": "Супи",
+   "en": "Soups",
+   "icon": "🍲"
+  },
+  {
+   "id": "grill",
+   "bg": "Скара",
+   "en": "Grill",
+   "icon": "🔥"
+  },
+  {
+   "id": "mains",
+   "bg": "Основни",
+   "en": "Mains",
+   "icon": "🍛"
+  },
+  {
+   "id": "burgers",
+   "bg": "Бургери и дюнери",
+   "en": "Burgers & wraps",
+   "icon": "🍔"
+  },
+  {
+   "id": "sides",
+   "bg": "Гарнитури",
+   "en": "Sides",
+   "icon": "🍟"
+  },
+  {
+   "id": "desserts",
+   "bg": "Десерти",
+   "en": "Desserts",
+   "icon": "🍰"
+  },
+  {
+   "id": "soft",
+   "bg": "Безалкохолни",
+   "en": "Soft drinks",
+   "icon": "🥤"
+  },
+  {
+   "id": "hot",
+   "bg": "Топли напитки",
+   "en": "Hot drinks",
+   "icon": "☕"
+  },
+  {
+   "id": "alcohol",
+   "bg": "Алкохол",
+   "en": "Alcohol",
+   "icon": "🍺"
+  }
+ ],
+ "sizes": {
+  "small": {
+   "bg": "малка",
+   "en": "small",
+   "aliases": {
+    "bg": [
+     "малка",
+     "малко",
+     "малък",
+     "малки",
+     "мъничка",
+     "малката"
+    ],
+    "en": [
+     "small",
+     "little",
+     "a small"
+    ]
+   }
+  },
+  "medium": {
+   "bg": "средна",
+   "en": "medium",
+   "aliases": {
+    "bg": [
+     "средна",
+     "среден",
+     "средно"
+    ],
+    "en": [
+     "medium",
+     "regular"
+    ]
+   }
+  },
+  "large": {
+   "bg": "голяма",
+   "en": "large",
+   "aliases": {
+    "bg": [
+     "голяма",
+     "голям",
+     "голямо",
+     "големи",
+     "голямата"
+    ],
+    "en": [
+     "large",
+     "big"
+    ]
+   }
+  },
+  "single": {
+   "bg": "единично",
+   "en": "single",
+   "aliases": {
+    "bg": [
+     "единично",
+     "единична",
+     "нормално"
+    ],
+    "en": [
+     "single",
+     "normal"
+    ]
+   }
+  },
+  "double": {
+   "bg": "двойно",
+   "en": "double",
+   "aliases": {
+    "bg": [
+     "двойно",
+     "двойна",
+     "двоен",
+     "двойни"
+    ],
+    "en": [
+     "double"
+    ]
+   }
+  },
+  "glass": {
+   "bg": "чаша",
+   "en": "glass",
+   "aliases": {
+    "bg": [
+     "чаша",
+     "чашка",
+     "на чаша"
+    ],
+    "en": [
+     "glass",
+     "a glass",
+     "by the glass"
+    ]
+   }
+  },
+  "bottle": {
+   "bg": "бутилка",
+   "en": "bottle",
+   "aliases": {
+    "bg": [
+     "бутилка",
+     "бутилката",
+     "цяла бутилка"
+    ],
+    "en": [
+     "bottle",
+     "a bottle"
+    ]
+   }
+  }
+ },
+ "ingredients": {
+  "onion": {
+   "name": {
+    "bg": "Лук",
+    "en": "Onion"
+   },
+   "aliases": {
+    "bg": [
+     "лук",
+     "лука",
+     "лукът",
+     "кромид"
+    ],
+    "en": [
+     "onion",
+     "onions"
+    ]
+   }
+  },
+  "tomato": {
+   "name": {
+    "bg": "Домати",
+    "en": "Tomato"
+   },
+   "aliases": {
+    "bg": [
+     "домати",
+     "домат",
+     "доматите",
+     "доматчета"
+    ],
+    "en": [
+     "tomato",
+     "tomatoes"
+    ]
+   }
+  },
+  "cucumber": {
+   "name": {
+    "bg": "Краставици",
+    "en": "Cucumber"
+   },
+   "aliases": {
+    "bg": [
+     "краставици",
+     "краставица",
+     "краставиците"
+    ],
+    "en": [
+     "cucumber",
+     "cucumbers"
+    ]
+   }
+  },
+  "pepper": {
+   "name": {
+    "bg": "Чушки",
+    "en": "Peppers"
+   },
+   "aliases": {
+    "bg": [
+     "чушки",
+     "чушка",
+     "чушките"
+    ],
+    "en": [
+     "peppers",
+     "pepper",
+     "bell pepper"
+    ]
+   }
+  },
+  "sirene": {
+   "name": {
+    "bg": "Сирене",
+    "en": "Feta"
+   },
+   "aliases": {
+    "bg": [
+     "сирене",
+     "бяло сирене",
+     "сиренце",
+     "сирене отгоре"
+    ],
+    "en": [
+     "feta",
+     "feta cheese",
+     "white cheese",
+     "cheese"
+    ]
+   },
+   "allergen": "dairy"
+  },
+  "kashkaval": {
+   "name": {
+    "bg": "Кашкавал",
+    "en": "Yellow cheese"
+   },
+   "aliases": {
+    "bg": [
+     "кашкавал",
+     "кашкавалче"
+    ],
+    "en": [
+     "yellow cheese",
+     "kashkaval",
+     "cheese"
+    ]
+   },
+   "allergen": "dairy"
+  },
+  "cheddar": {
+   "name": {
+    "bg": "Чедър",
+    "en": "Cheddar"
+   },
+   "aliases": {
+    "bg": [
+     "чедър",
+     "сирене чедър",
+     "сирене",
+     "кашкавал"
+    ],
+    "en": [
+     "cheddar",
+     "cheese",
+     "cheddar cheese"
+    ]
+   },
+   "allergen": "dairy"
+  },
+  "olives": {
+   "name": {
+    "bg": "Маслини",
+    "en": "Olives"
+   },
+   "aliases": {
+    "bg": [
+     "маслини",
+     "маслина",
+     "маслините"
+    ],
+    "en": [
+     "olives",
+     "olive"
+    ]
+   }
+  },
+  "egg": {
+   "name": {
+    "bg": "Яйце",
+    "en": "Egg"
+   },
+   "aliases": {
+    "bg": [
+     "яйце",
+     "яйца",
+     "яйцето",
+     "яйчице"
+    ],
+    "en": [
+     "egg",
+     "eggs",
+     "fried egg"
+    ]
+   }
+  },
+  "parsley": {
+   "name": {
+    "bg": "Магданоз",
+    "en": "Parsley"
+   },
+   "aliases": {
+    "bg": [
+     "магданоз",
+     "магданоза"
+    ],
+    "en": [
+     "parsley"
+    ]
+   }
+  },
+  "lettuce": {
+   "name": {
+    "bg": "Маруля",
+    "en": "Lettuce"
+   },
+   "aliases": {
+    "bg": [
+     "маруля",
+     "марулята",
+     "айсберг",
+     "зелени листа"
+    ],
+    "en": [
+     "lettuce",
+     "greens"
+    ]
+   }
+  },
+  "pickles": {
+   "name": {
+    "bg": "Кисели краставички",
+    "en": "Pickles"
+   },
+   "aliases": {
+    "bg": [
+     "кисели краставички",
+     "корнишони",
+     "краставички"
+    ],
+    "en": [
+     "pickles",
+     "gherkins",
+     "pickle"
+    ]
+   }
+  },
+  "mayo": {
+   "name": {
+    "bg": "Майонеза",
+    "en": "Mayo"
+   },
+   "aliases": {
+    "bg": [
+     "майонеза",
+     "майонезата",
+     "майонеза"
+    ],
+    "en": [
+     "mayo",
+     "mayonnaise"
+    ]
+   }
+  },
+  "ketchup": {
+   "name": {
+    "bg": "Кетчуп",
+    "en": "Ketchup"
+   },
+   "aliases": {
+    "bg": [
+     "кетчуп",
+     "кетчупа"
+    ],
+    "en": [
+     "ketchup"
+    ]
+   }
+  },
+  "mustard": {
+   "name": {
+    "bg": "Горчица",
+    "en": "Mustard"
+   },
+   "aliases": {
+    "bg": [
+     "горчица",
+     "горчицата"
+    ],
+    "en": [
+     "mustard"
+    ]
+   }
+  },
+  "garlic": {
+   "name": {
+    "bg": "Чесън",
+    "en": "Garlic"
+   },
+   "aliases": {
+    "bg": [
+     "чесън",
+     "чесъна"
+    ],
+    "en": [
+     "garlic"
+    ]
+   }
+  },
+  "dill": {
+   "name": {
+    "bg": "Копър",
+    "en": "Dill"
+   },
+   "aliases": {
+    "bg": [
+     "копър",
+     "копъра"
+    ],
+    "en": [
+     "dill"
+    ]
+   }
+  },
+  "walnuts": {
+   "name": {
+    "bg": "Орехи",
+    "en": "Walnuts"
+   },
+   "aliases": {
+    "bg": [
+     "орехи",
+     "орех",
+     "орехите",
+     "ядки"
+    ],
+    "en": [
+     "walnuts",
+     "walnut",
+     "nuts"
+    ]
+   },
+   "allergen": "nuts"
+  },
+  "bacon": {
+   "name": {
+    "bg": "Бекон",
+    "en": "Bacon"
+   },
+   "aliases": {
+    "bg": [
+     "бекон",
+     "бекона",
+     "беконче"
+    ],
+    "en": [
+     "bacon"
+    ]
+   }
+  },
+  "patty": {
+   "name": {
+    "bg": "Допълнително месо",
+    "en": "Extra patty"
+   },
+   "aliases": {
+    "bg": [
+     "месо",
+     "кюфте за бургер",
+     "още месо"
+    ],
+    "en": [
+     "patty",
+     "extra patty",
+     "meat",
+     "beef patty"
+    ]
+   }
+  },
+  "jalapeno": {
+   "name": {
+    "bg": "Халапеньо",
+    "en": "Jalapeño"
+   },
+   "aliases": {
+    "bg": [
+     "халапеньо",
+     "халапеньос",
+     "халапено"
+    ],
+    "en": [
+     "jalapeno",
+     "jalapenos"
+    ]
+   }
+  },
+  "chili": {
+   "name": {
+    "bg": "Люти чушки",
+    "en": "Chili"
+   },
+   "aliases": {
+    "bg": [
+     "люти чушки",
+     "люта чушка",
+     "лютичко",
+     "чили"
+    ],
+    "en": [
+     "chili",
+     "chilli",
+     "hot peppers"
+    ]
+   }
+  },
+  "bbq_sauce": {
+   "name": {
+    "bg": "Барбекю сос",
+    "en": "BBQ sauce"
+   },
+   "aliases": {
+    "bg": [
+     "барбекю сос",
+     "барбекю"
+    ],
+    "en": [
+     "bbq sauce",
+     "barbecue sauce",
+     "bbq"
+    ]
+   }
+  },
+  "garlic_sauce": {
+   "name": {
+    "bg": "Чеснов сос",
+    "en": "Garlic sauce"
+   },
+   "aliases": {
+    "bg": [
+     "чеснов сос",
+     "чесънов сос"
+    ],
+    "en": [
+     "garlic sauce"
+    ]
+   }
+  },
+  "lyutenitsa": {
+   "name": {
+    "bg": "Лютеница",
+    "en": "Lyutenitsa"
+   },
+   "aliases": {
+    "bg": [
+     "лютеница",
+     "лютеницата"
+    ],
+    "en": [
+     "lyutenitsa",
+     "pepper relish"
+    ]
+   }
+  },
+  "fries": {
+   "name": {
+    "bg": "Пържени картофи",
+    "en": "Fries"
+   },
+   "aliases": {
+    "bg": [
+     "пържени картофи",
+     "картофи",
+     "картофки",
+     "картофите",
+     "фрайс"
+    ],
+    "en": [
+     "fries",
+     "chips",
+     "french fries"
+    ]
+   }
+  },
+  "rice": {
+   "name": {
+    "bg": "Ориз",
+    "en": "Rice"
+   },
+   "aliases": {
+    "bg": [
+     "ориз",
+     "ориза"
+    ],
+    "en": [
+     "rice"
+    ]
+   }
+  },
+  "grilled_veg": {
+   "name": {
+    "bg": "Зеленчуци на скара",
+    "en": "Grilled vegetables"
+   },
+   "aliases": {
+    "bg": [
+     "зеленчуци на скара",
+     "печени зеленчуци",
+     "зеленчуци"
+    ],
+    "en": [
+     "grilled vegetables",
+     "grilled veg",
+     "vegetables",
+     "veggies"
+    ]
+   }
+  },
+  "side_salad": {
+   "name": {
+    "bg": "Салата",
+    "en": "Side salad"
+   },
+   "aliases": {
+    "bg": [
+     "салата",
+     "зелена салата",
+     "салатка",
+     "салата отстрани"
+    ],
+    "en": [
+     "salad",
+     "side salad",
+     "green salad"
+    ]
+   }
+  },
+  "mushrooms": {
+   "name": {
+    "bg": "Гъби",
+    "en": "Mushrooms"
+   },
+   "aliases": {
+    "bg": [
+     "гъби",
+     "гъбки",
+     "гъбите"
+    ],
+    "en": [
+     "mushrooms",
+     "mushroom"
+    ]
+   }
+  },
+  "ham": {
+   "name": {
+    "bg": "Шунка",
+    "en": "Ham"
+   },
+   "aliases": {
+    "bg": [
+     "шунка",
+     "шунката"
+    ],
+    "en": [
+     "ham"
+    ]
+   }
+  },
+  "honey": {
+   "name": {
+    "bg": "Мед",
+    "en": "Honey"
+   },
+   "aliases": {
+    "bg": [
+     "мед",
+     "меда"
+    ],
+    "en": [
+     "honey"
+    ]
+   }
+  },
+  "chocolate": {
+   "name": {
+    "bg": "Шоколад",
+    "en": "Chocolate"
+   },
+   "aliases": {
+    "bg": [
+     "шоколад",
+     "шоколадов сос",
+     "нутела"
+    ],
+    "en": [
+     "chocolate",
+     "chocolate sauce",
+     "nutella"
+    ]
+   }
+  },
+  "ice_cream": {
+   "name": {
+    "bg": "Сладолед",
+    "en": "Ice cream"
+   },
+   "aliases": {
+    "bg": [
+     "сладолед",
+     "топка сладолед"
+    ],
+    "en": [
+     "ice cream",
+     "a scoop of ice cream"
+    ]
+   },
+   "allergen": "dairy"
+  },
+  "milk": {
+   "name": {
+    "bg": "Мляко",
+    "en": "Milk"
+   },
+   "aliases": {
+    "bg": [
+     "мляко",
+     "млекце",
+     "прясно мляко"
+    ],
+    "en": [
+     "milk"
+    ]
+   },
+   "allergen": "dairy"
+  },
+  "sugar": {
+   "name": {
+    "bg": "Захар",
+    "en": "Sugar"
+   },
+   "aliases": {
+    "bg": [
+     "захар",
+     "захарта"
+    ],
+    "en": [
+     "sugar"
+    ]
+   }
+  },
+  "ice": {
+   "name": {
+    "bg": "Лед",
+    "en": "Ice"
+   },
+   "aliases": {
+    "bg": [
+     "лед",
+     "леда",
+     "ледчета"
+    ],
+    "en": [
+     "ice"
+    ]
+   }
+  },
+  "lemon": {
+   "name": {
+    "bg": "Лимон",
+    "en": "Lemon"
+   },
+   "aliases": {
+    "bg": [
+     "лимон",
+     "лимонче",
+     "резен лимон"
+    ],
+    "en": [
+     "lemon",
+     "lemon slice"
+    ]
+   }
+  },
+  "croutons": {
+   "name": {
+    "bg": "Крутони",
+    "en": "Croutons"
+   },
+   "aliases": {
+    "bg": [
+     "крутони",
+     "крутоните"
+    ],
+    "en": [
+     "croutons"
+    ]
+   },
+   "allergen": "gluten"
+  },
+  "parmesan": {
+   "name": {
+    "bg": "Пармезан",
+    "en": "Parmesan"
+   },
+   "aliases": {
+    "bg": [
+     "пармезан",
+     "пармезана"
+    ],
+    "en": [
+     "parmesan"
+    ]
+   },
+   "allergen": "dairy"
+  },
+  "chicken": {
+   "name": {
+    "bg": "Пилешко",
+    "en": "Chicken"
+   },
+   "aliases": {
+    "bg": [
+     "пилешко",
+     "пиле",
+     "пилешко месо"
+    ],
+    "en": [
+     "chicken"
+    ]
+   }
+  }
+ },
+ "notes": [
+  {
+   "id": "to_go",
+   "scope": "order",
+   "bg": "За вкъщи",
+   "en": "To go",
+   "aliases": {
+    "bg": [
+     "за вкъщи",
+     "за в къщи",
+     "за изнасяне",
+     "за навън",
+     "за вкъщи е",
+     "всичко за вкъщи",
+     "с пакет"
+    ],
+    "en": [
+     "to go",
+     "takeaway",
+     "take away",
+     "take out",
+     "takeout",
+     "for takeaway",
+     "to take away"
+    ]
+   }
+  },
+  {
+   "id": "allergy_nuts",
+   "scope": "order",
+   "allergen": "nuts",
+   "bg": "Алергия: ядки",
+   "en": "Allergy: nuts",
+   "aliases": {
+    "bg": [
+     "алергия към ядки",
+     "алергичен към ядки",
+     "алергична към ядки",
+     "алергия от ядки",
+     "алергия към орехи",
+     "алергични към ядки"
+    ],
+    "en": [
+     "nut allergy",
+     "allergic to nuts",
+     "allergy to nuts",
+     "nut allergic",
+     "nuts allergy"
+    ]
+   }
+  },
+  {
+   "id": "allergy_gluten",
+   "scope": "order",
+   "allergen": "gluten",
+   "bg": "Алергия: глутен",
+   "en": "Allergy: gluten",
+   "aliases": {
+    "bg": [
+     "алергия към глутен",
+     "без глутен",
+     "алергичен към глутен",
+     "алергична към глутен",
+     "целиакия",
+     "безглутеново"
+    ],
+    "en": [
+     "gluten allergy",
+     "allergic to gluten",
+     "gluten free",
+     "gluten-free",
+     "celiac"
+    ]
+   }
+  },
+  {
+   "id": "allergy_dairy",
+   "scope": "order",
+   "allergen": "dairy",
+   "bg": "Алергия: млечни",
+   "en": "Allergy: dairy",
+   "aliases": {
+    "bg": [
+     "алергия към млечни",
+     "лактозна непоносимост",
+     "без лактоза",
+     "алергичен към мляко",
+     "алергия към мляко"
+    ],
+    "en": [
+     "dairy allergy",
+     "lactose intolerant",
+     "allergic to dairy",
+     "lactose free",
+     "no dairy"
+    ]
+   }
+  },
+  {
+   "id": "rush",
+   "scope": "order",
+   "bg": "Бързо, моля",
+   "en": "Rush",
+   "aliases": {
+    "bg": [
+     "по-бързо",
+     "бързаме",
+     "възможно най-бързо",
+     "набързо"
+    ],
+    "en": [
+     "asap",
+     "as soon as possible",
+     "we are in a hurry",
+     "in a hurry",
+     "quickly"
+    ]
+   }
+  },
+  {
+   "id": "together",
+   "scope": "order",
+   "bg": "Всичко заедно",
+   "en": "Serve together",
+   "aliases": {
+    "bg": [
+     "всичко заедно",
+     "наведнъж",
+     "заедно всичко"
+    ],
+    "en": [
+     "all together",
+     "serve together",
+     "at the same time"
+    ]
+   }
+  },
+  {
+   "id": "well_done",
+   "scope": "item",
+   "bg": "Добре изпечено",
+   "en": "Well done",
+   "aliases": {
+    "bg": [
+     "добре изпечено",
+     "добре изпечена",
+     "добре изпечен",
+     "добре опечено",
+     "добре препечено",
+     "хубаво изпечено"
+    ],
+    "en": [
+     "well done",
+     "well-done",
+     "well cooked"
+    ]
+   }
+  },
+  {
+   "id": "medium",
+   "scope": "item",
+   "bg": "Средно изпечено",
+   "en": "Medium",
+   "aliases": {
+    "bg": [
+     "средно изпечено",
+     "средно изпечена",
+     "средно изпечен",
+     "медиум"
+    ],
+    "en": [
+     "medium rare",
+     "medium cooked",
+     "medium well"
+    ]
+   }
+  },
+  {
+   "id": "spicy",
+   "scope": "item",
+   "bg": "По-люто",
+   "en": "Extra spicy",
+   "aliases": {
+    "bg": [
+     "по-люто",
+     "по люто",
+     "люто",
+     "много люто",
+     "пикантно"
+    ],
+    "en": [
+     "spicy",
+     "extra spicy",
+     "hot and spicy",
+     "make it spicy"
+    ]
+   }
+  },
+  {
+   "id": "mild",
+   "scope": "item",
+   "bg": "Не люто",
+   "en": "Not spicy",
+   "aliases": {
+    "bg": [
+     "без люто",
+     "не люто",
+     "не много люто",
+     "да не е люто"
+    ],
+    "en": [
+     "not spicy",
+     "mild",
+     "no spice"
+    ]
+   }
+  },
+  {
+   "id": "sauce_side",
+   "scope": "item",
+   "bg": "Соса отделно",
+   "en": "Sauce on the side",
+   "aliases": {
+    "bg": [
+     "соса отделно",
+     "сос отделно",
+     "сосът отделно",
+     "дресинга отделно",
+     "соса настрани"
+    ],
+    "en": [
+     "sauce on the side",
+     "dressing on the side",
+     "on the side"
+    ]
+   }
+  },
+  {
+   "id": "cold",
+   "scope": "item",
+   "bg": "Добре изстудено",
+   "en": "Well chilled",
+   "aliases": {
+    "bg": [
+     "студена",
+     "студено",
+     "ледена",
+     "ледено студена",
+     "изстудена",
+     "много студена"
+    ],
+    "en": [
+     "cold",
+     "ice cold",
+     "chilled",
+     "very cold"
+    ]
+   }
+  },
+  {
+   "id": "no_salt",
+   "scope": "item",
+   "bg": "Без сол",
+   "en": "No salt",
+   "aliases": {
+    "bg": [
+     "без сол",
+     "безсолно",
+     "по-малко сол"
+    ],
+    "en": [
+     "no salt",
+     "without salt",
+     "less salt"
+    ]
+   }
+  },
+  {
+   "id": "cut_half",
+   "scope": "item",
+   "bg": "Нарязано на две",
+   "en": "Cut in half",
+   "aliases": {
+    "bg": [
+     "нарязан на две",
+     "нарязано на две",
+     "разрязан на две",
+     "на две половини"
+    ],
+    "en": [
+     "cut in half",
+     "cut in two",
+     "sliced in half"
+    ]
+   }
+  },
+  {
+   "id": "kids",
+   "scope": "item",
+   "bg": "Детска порция",
+   "en": "Kids portion",
+   "aliases": {
+    "bg": [
+     "детска порция",
+     "детско меню"
+    ],
+    "en": [
+     "kids portion",
+     "child portion",
+     "kids size"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "shopska",
+   "cat": "salads",
+   "bg": "Шопска салата",
+   "en": "Shopska salad",
+   "gender": "f",
+   "forms": {
+    "pl": "шопски салати",
+    "def": "шопската салата"
+   },
+   "aliases": {
+    "bg": [
+     "шопска",
+     "шопската",
+     "шопска салата"
+    ],
+    "en": [
+     "shopska",
+     "shopska salad",
+     "bulgarian salad"
+    ]
+   },
+   "price": 6.5,
+   "components": [
+    "tomato",
+    "cucumber",
+    "pepper",
+    "onion",
+    "sirene",
+    "parsley"
+   ],
+   "extras": [
+    {
+     "id": "sirene",
+     "price": 1.5
+    },
+    {
+     "id": "olives",
+     "price": 1
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "dairy"
+   ]
+  },
+  {
+   "id": "ovcharska",
+   "cat": "salads",
+   "bg": "Овчарска салата",
+   "en": "Shepherd's salad",
+   "gender": "f",
+   "forms": {
+    "pl": "овчарски салати",
+    "def": "овчарската салата"
+   },
+   "aliases": {
+    "bg": [
+     "овчарска",
+     "овчарската"
+    ],
+    "en": [
+     "ovcharska",
+     "shepherd salad",
+     "shepherds salad"
+    ]
+   },
+   "price": 7.9,
+   "components": [
+    "tomato",
+    "cucumber",
+    "pepper",
+    "onion",
+    "sirene",
+    "kashkaval",
+    "egg",
+    "ham",
+    "mushrooms"
+   ],
+   "extras": [
+    {
+     "id": "sirene",
+     "price": 1.5
+    },
+    {
+     "id": "olives",
+     "price": 1
+    }
+   ],
+   "tags": [
+    "dairy"
+   ]
+  },
+  {
+   "id": "snezhanka",
+   "cat": "salads",
+   "bg": "Снежанка",
+   "en": "Snezhanka yogurt salad",
+   "gender": "f",
+   "forms": {
+    "pl": "снежанки",
+    "def": "снежанката"
+   },
+   "aliases": {
+    "bg": [
+     "снежанка",
+     "салата снежанка",
+     "млечна салата"
+    ],
+    "en": [
+     "snezhanka",
+     "snow white salad",
+     "yogurt salad"
+    ]
+   },
+   "price": 5.4,
+   "components": [
+    "cucumber",
+    "walnuts",
+    "garlic",
+    "dill"
+   ],
+   "extras": [
+    {
+     "id": "walnuts",
+     "price": 0.8
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "dairy",
+    "nuts"
+   ]
+  },
+  {
+   "id": "green_salad",
+   "cat": "salads",
+   "bg": "Зелена салата",
+   "en": "Green salad",
+   "gender": "f",
+   "forms": {
+    "pl": "зелени салати",
+    "def": "зелената салата"
+   },
+   "aliases": {
+    "bg": [
+     "зелена салата",
+     "салата",
+     "зелената",
+     "салатка"
+    ],
+    "en": [
+     "green salad",
+     "salad",
+     "garden salad"
+    ]
+   },
+   "price": 5.2,
+   "components": [
+    "lettuce",
+    "cucumber",
+    "onion"
+   ],
+   "extras": [
+    {
+     "id": "sirene",
+     "price": 1.5
+    },
+    {
+     "id": "olives",
+     "price": 1
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "caesar",
+   "cat": "salads",
+   "bg": "Салата Цезар",
+   "en": "Caesar salad",
+   "gender": "f",
+   "forms": {
+    "pl": "салати цезар",
+    "def": "салатата цезар"
+   },
+   "aliases": {
+    "bg": [
+     "цезар",
+     "салата цезар",
+     "цезар салата"
+    ],
+    "en": [
+     "caesar",
+     "caesar salad",
+     "cesar salad"
+    ]
+   },
+   "price": 8.9,
+   "components": [
+    "lettuce",
+    "chicken",
+    "croutons",
+    "parmesan"
+   ],
+   "extras": [
+    {
+     "id": "bacon",
+     "price": 1.5
+    },
+    {
+     "id": "egg",
+     "price": 1
+    }
+   ],
+   "tags": [
+    "dairy",
+    "gluten"
+   ]
+  },
+  {
+   "id": "tarator",
+   "cat": "soups",
+   "bg": "Таратор",
+   "en": "Tarator",
+   "gender": "m",
+   "forms": {
+    "pl": "таратора",
+    "def": "таратора"
+   },
+   "aliases": {
+    "bg": [
+     "таратор",
+     "тараторче"
+    ],
+    "en": [
+     "tarator",
+     "cold cucumber soup",
+     "cucumber soup"
+    ]
+   },
+   "price": 3.9,
+   "components": [
+    "cucumber",
+    "walnuts",
+    "garlic",
+    "dill"
+   ],
+   "extras": [],
+   "tags": [
+    "vegetarian",
+    "dairy",
+    "nuts"
+   ]
+  },
+  {
+   "id": "shkembe",
+   "cat": "soups",
+   "bg": "Шкембе чорба",
+   "en": "Tripe soup",
+   "gender": "n",
+   "forms": {
+    "pl": "шкембе чорби",
+    "def": "шкембето"
+   },
+   "aliases": {
+    "bg": [
+     "шкембе",
+     "шкембе чорба",
+     "шкембенце"
+    ],
+    "en": [
+     "shkembe",
+     "tripe soup",
+     "tripe"
+    ]
+   },
+   "price": 4.9,
+   "components": [],
+   "extras": [
+    {
+     "id": "garlic",
+     "price": 0.3
+    },
+    {
+     "id": "chili",
+     "price": 0.3
+    }
+   ],
+   "tags": [
+    "dairy"
+   ]
+  },
+  {
+   "id": "bean_soup",
+   "cat": "soups",
+   "bg": "Боб чорба",
+   "en": "Bean soup",
+   "gender": "f",
+   "forms": {
+    "pl": "боб чорби",
+    "def": "боб чорбата"
+   },
+   "aliases": {
+    "bg": [
+     "боб",
+     "боб чорба",
+     "бобена чорба",
+     "чорба от боб"
+    ],
+    "en": [
+     "bean soup",
+     "beans",
+     "bob chorba"
+    ]
+   },
+   "price": 4.2,
+   "components": [],
+   "extras": [
+    {
+     "id": "chili",
+     "price": 0.3
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "chicken_soup",
+   "cat": "soups",
+   "bg": "Пилешка супа",
+   "en": "Chicken soup",
+   "gender": "f",
+   "forms": {
+    "pl": "пилешки супи",
+    "def": "пилешката супа"
+   },
+   "aliases": {
+    "bg": [
+     "пилешка супа",
+     "пилешка",
+     "супа"
+    ],
+    "en": [
+     "chicken soup",
+     "soup"
+    ]
+   },
+   "price": 4.2,
+   "components": [],
+   "extras": [
+    {
+     "id": "lemon",
+     "price": 0.2
+    }
+   ],
+   "tags": []
+  },
+  {
+   "id": "kebapche",
+   "cat": "grill",
+   "bg": "Кебапче",
+   "en": "Kebapche",
+   "gender": "n",
+   "forms": {
+    "pl": "кебапчета",
+    "def": "кебапчето"
+   },
+   "aliases": {
+    "bg": [
+     "кебапче",
+     "кебапчета",
+     "кебапчетата"
+    ],
+    "en": [
+     "kebapche",
+     "kebapcheta",
+     "grilled sausage",
+     "kebab sausage"
+    ]
+   },
+   "price": 1.6,
+   "components": [],
+   "extras": [
+    {
+     "id": "lyutenitsa",
+     "price": 0.8
+    },
+    {
+     "id": "onion",
+     "price": 0.3
+    }
+   ],
+   "tags": []
+  },
+  {
+   "id": "kyufte",
+   "cat": "grill",
+   "bg": "Кюфте",
+   "en": "Kyufte meatball",
+   "gender": "n",
+   "forms": {
+    "pl": "кюфтета",
+    "def": "кюфтето"
+   },
+   "aliases": {
+    "bg": [
+     "кюфте",
+     "кюфтета",
+     "кюфтенце",
+     "кюфтетата"
+    ],
+    "en": [
+     "kyufte",
+     "kufte",
+     "meatball",
+     "meatballs",
+     "grilled meatball"
+    ]
+   },
+   "price": 1.6,
+   "components": [],
+   "extras": [
+    {
+     "id": "lyutenitsa",
+     "price": 0.8
+    },
+    {
+     "id": "onion",
+     "price": 0.3
+    }
+   ],
+   "tags": []
+  },
+  {
+   "id": "mixed_grill",
+   "cat": "grill",
+   "bg": "Мешана скара",
+   "en": "Mixed grill",
+   "gender": "f",
+   "forms": {
+    "pl": "мешани скари",
+    "def": "мешаната скара"
+   },
+   "aliases": {
+    "bg": [
+     "мешана скара",
+     "мешана",
+     "мешаната",
+     "скара"
+    ],
+    "en": [
+     "mixed grill",
+     "grill plate",
+     "mixed grill plate"
+    ]
+   },
+   "price": 12.9,
+   "components": [
+    "fries",
+    "lyutenitsa",
+    "onion"
+   ],
+   "extras": [
+    {
+     "id": "sirene",
+     "price": 1.2
+    }
+   ],
+   "subs": {
+    "from": [
+     "fries"
+    ],
+    "to": [
+     "side_salad",
+     "rice",
+     "grilled_veg"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "id": "chicken_fillet",
+   "cat": "grill",
+   "bg": "Пилешко филе на скара",
+   "en": "Grilled chicken fillet",
+   "gender": "n",
+   "forms": {
+    "pl": "пилешки филета",
+    "def": "пилешкото филе"
+   },
+   "aliases": {
+    "bg": [
+     "пилешко филе",
+     "филе",
+     "пилешко на скара",
+     "пилешко"
+    ],
+    "en": [
+     "chicken fillet",
+     "grilled chicken",
+     "chicken breast"
+    ]
+   },
+   "price": 9.8,
+   "components": [
+    "fries"
+   ],
+   "extras": [
+    {
+     "id": "garlic_sauce",
+     "price": 0.8
+    }
+   ],
+   "subs": {
+    "from": [
+     "fries"
+    ],
+    "to": [
+     "side_salad",
+     "rice",
+     "grilled_veg"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "id": "pork_chop",
+   "cat": "grill",
+   "bg": "Свинска пържола",
+   "en": "Pork chop",
+   "gender": "f",
+   "forms": {
+    "pl": "свински пържоли",
+    "def": "свинската пържола"
+   },
+   "aliases": {
+    "bg": [
+     "пържола",
+     "свинска пържола",
+     "пържолата"
+    ],
+    "en": [
+     "pork chop",
+     "pork steak",
+     "steak",
+     "chop"
+    ]
+   },
+   "price": 11.5,
+   "components": [
+    "fries"
+   ],
+   "extras": [
+    {
+     "id": "lyutenitsa",
+     "price": 0.8
+    }
+   ],
+   "subs": {
+    "from": [
+     "fries"
+    ],
+    "to": [
+     "side_salad",
+     "rice",
+     "grilled_veg"
+    ]
+   },
+   "tags": []
+  },
+  {
+   "id": "wings",
+   "cat": "grill",
+   "bg": "Пилешки крилца",
+   "en": "Chicken wings",
+   "gender": "pl",
+   "forms": {
+    "pl": "пилешки крилца",
+    "def": "крилцата"
+   },
+   "aliases": {
+    "bg": [
+     "крилца",
+     "крилата",
+     "пилешки крилца",
+     "крилцата"
+    ],
+    "en": [
+     "wings",
+     "chicken wings",
+     "buffalo wings"
+    ]
+   },
+   "price": 8.4,
+   "sizes": [
+    {
+     "id": "small",
+     "price": 8.4,
+     "label": {
+      "bg": "6 бр.",
+      "en": "6 pcs"
+     },
+     "aliases": [
+      "шест"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 13.9,
+     "label": {
+      "bg": "12 бр.",
+      "en": "12 pcs"
+     },
+     "aliases": [
+      "дванайсет"
+     ]
+    }
+   ],
+   "defaultSize": "small",
+   "components": [
+    "bbq_sauce"
+   ],
+   "extras": [
+    {
+     "id": "garlic_sauce",
+     "price": 0.8
+    },
+    {
+     "id": "bbq_sauce",
+     "price": 0.8
+    },
+    {
+     "id": "chili",
+     "price": 0.3
+    }
+   ],
+   "tags": []
+  },
+  {
+   "id": "kavarma",
+   "cat": "mains",
+   "bg": "Свинска кавърма",
+   "en": "Pork kavarma",
+   "gender": "f",
+   "forms": {
+    "pl": "кавърми",
+    "def": "кавърмата"
+   },
+   "aliases": {
+    "bg": [
+     "кавърма",
+     "свинска кавърма",
+     "кавърмата"
+    ],
+    "en": [
+     "kavarma",
+     "pork stew",
+     "pork kavarma"
+    ]
+   },
+   "price": 10.9,
+   "components": [
+    "onion",
+    "mushrooms",
+    "pepper"
+   ],
+   "extras": [
+    {
+     "id": "egg",
+     "price": 1
+    }
+   ],
+   "tags": []
+  },
+  {
+   "id": "musaka",
+   "cat": "mains",
+   "bg": "Мусака",
+   "en": "Moussaka",
+   "gender": "f",
+   "forms": {
+    "pl": "мусаки",
+    "def": "мусаката"
+   },
+   "aliases": {
+    "bg": [
+     "мусака",
+     "мусаката",
+     "мусачка"
+    ],
+    "en": [
+     "moussaka",
+     "musaka"
+    ]
+   },
+   "price": 8.5,
+   "components": [],
+   "extras": [],
+   "tags": [
+    "dairy"
+   ]
+  },
+  {
+   "id": "sarmi",
+   "cat": "mains",
+   "bg": "Лозови сарми",
+   "en": "Stuffed vine leaves",
+   "gender": "pl",
+   "forms": {
+    "pl": "лозови сарми",
+    "def": "сармите"
+   },
+   "aliases": {
+    "bg": [
+     "сарми",
+     "сармички",
+     "лозови сарми",
+     "сармите"
+    ],
+    "en": [
+     "sarmi",
+     "dolma",
+     "stuffed vine leaves",
+     "stuffed grape leaves"
+    ]
+   },
+   "price": 8.9,
+   "components": [],
+   "extras": [],
+   "tags": [
+    "dairy"
+   ]
+  },
+  {
+   "id": "stuffed_peppers",
+   "cat": "mains",
+   "bg": "Пълнени чушки",
+   "en": "Stuffed peppers",
+   "gender": "pl",
+   "forms": {
+    "pl": "пълнени чушки",
+    "def": "пълнените чушки"
+   },
+   "aliases": {
+    "bg": [
+     "пълнени чушки",
+     "пълнените чушки",
+     "пълнени"
+    ],
+    "en": [
+     "stuffed peppers",
+     "stuffed pepper"
+    ]
+   },
+   "price": 8.9,
+   "components": [],
+   "extras": [],
+   "tags": []
+  },
+  {
+   "id": "mishmash",
+   "cat": "mains",
+   "bg": "Мишмаш",
+   "en": "Mishmash",
+   "gender": "m",
+   "forms": {
+    "pl": "мишмаша",
+    "def": "мишмаша"
+   },
+   "aliases": {
+    "bg": [
+     "мишмаш",
+     "мишмаша"
+    ],
+    "en": [
+     "mishmash",
+     "mish mash",
+     "scrambled eggs with peppers"
+    ]
+   },
+   "price": 7.5,
+   "components": [
+    "pepper",
+    "tomato",
+    "egg",
+    "sirene",
+    "onion"
+   ],
+   "extras": [
+    {
+     "id": "sirene",
+     "price": 1.2
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "dairy"
+   ]
+  },
+  {
+   "id": "classic_burger",
+   "cat": "burgers",
+   "bg": "Класически бургер",
+   "en": "Classic burger",
+   "gender": "m",
+   "forms": {
+    "pl": "бургера",
+    "def": "бургера"
+   },
+   "aliases": {
+    "bg": [
+     "бургер",
+     "бургери",
+     "класически бургер",
+     "хамбургер",
+     "класик бургер",
+     "бургерът",
+     "бургерите"
+    ],
+    "en": [
+     "burger",
+     "classic burger",
+     "hamburger",
+     "burgers",
+     "beef burger"
+    ]
+   },
+   "price": 9.9,
+   "components": [
+    "onion",
+    "tomato",
+    "lettuce",
+    "pickles",
+    "mayo",
+    "ketchup",
+    "fries"
+   ],
+   "extras": [
+    {
+     "id": "cheddar",
+     "price": 1.2
+    },
+    {
+     "id": "bacon",
+     "price": 1.5
+    },
+    {
+     "id": "patty",
+     "price": 3.5
+    },
+    {
+     "id": "jalapeno",
+     "price": 0.8
+    },
+    {
+     "id": "egg",
+     "price": 1
+    }
+   ],
+   "subs": {
+    "from": [
+     "fries"
+    ],
+    "to": [
+     "side_salad",
+     "rice",
+     "grilled_veg"
+    ]
+   },
+   "tags": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "cheeseburger",
+   "cat": "burgers",
+   "bg": "Чийзбургер",
+   "en": "Cheeseburger",
+   "gender": "m",
+   "forms": {
+    "pl": "чийзбургера",
+    "def": "чийзбургера"
+   },
+   "aliases": {
+    "bg": [
+     "чийзбургер",
+     "чийз бургер",
+     "чизбургер",
+     "чийзбургери"
+    ],
+    "en": [
+     "cheeseburger",
+     "cheese burger"
+    ]
+   },
+   "price": 10.5,
+   "components": [
+    "cheddar",
+    "onion",
+    "pickles",
+    "ketchup",
+    "mustard",
+    "fries"
+   ],
+   "extras": [
+    {
+     "id": "cheddar",
+     "price": 1.2
+    },
+    {
+     "id": "bacon",
+     "price": 1.5
+    },
+    {
+     "id": "patty",
+     "price": 3.5
+    },
+    {
+     "id": "jalapeno",
+     "price": 0.8
+    }
+   ],
+   "subs": {
+    "from": [
+     "fries"
+    ],
+    "to": [
+     "side_salad",
+     "rice",
+     "grilled_veg"
+    ]
+   },
+   "tags": [
+    "gluten",
+    "dairy"
+   ]
+  },
+  {
+   "id": "chicken_burger",
+   "cat": "burgers",
+   "bg": "Пилешки бургер",
+   "en": "Chicken burger",
+   "gender": "m",
+   "forms": {
+    "pl": "пилешки бургера",
+    "def": "пилешкия бургер"
+   },
+   "aliases": {
+    "bg": [
+     "пилешки бургер",
+     "пилешкия бургер",
+     "бургер с пиле",
+     "чикън бургер"
+    ],
+    "en": [
+     "chicken burger",
+     "chicken sandwich"
+    ]
+   },
+   "price": 9.5,
+   "components": [
+    "lettuce",
+    "tomato",
+    "mayo",
+    "fries"
+   ],
+   "extras": [
+    {
+     "id": "cheddar",
+     "price": 1.2
+    },
+    {
+     "id": "bacon",
+     "price": 1.5
+    },
+    {
+     "id": "jalapeno",
+     "price": 0.8
+    }
+   ],
+   "subs": {
+    "from": [
+     "fries"
+    ],
+    "to": [
+     "side_salad",
+     "rice",
+     "grilled_veg"
+    ]
+   },
+   "tags": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "veggie_burger",
+   "cat": "burgers",
+   "bg": "Веги бургер",
+   "en": "Veggie burger",
+   "gender": "m",
+   "forms": {
+    "pl": "веги бургера",
+    "def": "веги бургера"
+   },
+   "aliases": {
+    "bg": [
+     "веги бургер",
+     "вегетариански бургер",
+     "вегански бургер",
+     "постен бургер"
+    ],
+    "en": [
+     "veggie burger",
+     "vegetarian burger",
+     "vegan burger",
+     "plant burger"
+    ]
+   },
+   "price": 9.5,
+   "components": [
+    "lettuce",
+    "tomato",
+    "onion",
+    "ketchup",
+    "fries"
+   ],
+   "extras": [
+    {
+     "id": "cheddar",
+     "price": 1.2
+    },
+    {
+     "id": "jalapeno",
+     "price": 0.8
+    }
+   ],
+   "subs": {
+    "from": [
+     "fries"
+    ],
+    "to": [
+     "side_salad",
+     "rice",
+     "grilled_veg"
+    ]
+   },
+   "tags": [
+    "vegetarian",
+    "vegan",
+    "gluten"
+   ]
+  },
+  {
+   "id": "duner",
+   "cat": "burgers",
+   "bg": "Дюнер",
+   "en": "Döner wrap",
+   "gender": "m",
+   "forms": {
+    "pl": "дюнера",
+    "def": "дюнера"
+   },
+   "aliases": {
+    "bg": [
+     "дюнер",
+     "дюнери",
+     "дюнерът",
+     "дюнерче",
+     "дюнер кебап"
+    ],
+    "en": [
+     "doner",
+     "döner",
+     "doner kebab",
+     "kebab wrap",
+     "wrap"
+    ]
+   },
+   "price": 6.5,
+   "sizes": [
+    {
+     "id": "small",
+     "price": 6.5,
+     "label": {
+      "bg": "малък",
+      "en": "small"
+     },
+     "aliases": []
+    },
+    {
+     "id": "large",
+     "price": 8.9,
+     "label": {
+      "bg": "голям",
+      "en": "large"
+     },
+     "aliases": []
+    }
+   ],
+   "defaultSize": "small",
+   "components": [
+    "onion",
+    "tomato",
+    "cucumber",
+    "lettuce",
+    "garlic_sauce",
+    "fries"
+   ],
+   "extras": [
+    {
+     "id": "kashkaval",
+     "price": 1
+    },
+    {
+     "id": "chili",
+     "price": 0.3
+    },
+    {
+     "id": "fries",
+     "price": 1
+    }
+   ],
+   "tags": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "hot_dog",
+   "cat": "burgers",
+   "bg": "Хот-дог",
+   "en": "Hot dog",
+   "gender": "m",
+   "forms": {
+    "pl": "хот-дога",
+    "def": "хот-дога"
+   },
+   "aliases": {
+    "bg": [
+     "хот дог",
+     "хотдог",
+     "хот-дог",
+     "хот доги",
+     "кренвирш в хлебче"
+    ],
+    "en": [
+     "hot dog",
+     "hotdog",
+     "hot dogs"
+    ]
+   },
+   "price": 4.5,
+   "components": [
+    "ketchup",
+    "mustard",
+    "onion",
+    "pickles"
+   ],
+   "extras": [
+    {
+     "id": "kashkaval",
+     "price": 1
+    },
+    {
+     "id": "bacon",
+     "price": 1.5
+    }
+   ],
+   "tags": [
+    "gluten"
+   ]
+  },
+  {
+   "id": "fries",
+   "cat": "sides",
+   "bg": "Пържени картофи",
+   "en": "French fries",
+   "gender": "pl",
+   "forms": {
+    "pl": "пържени картофи",
+    "def": "картофите"
+   },
+   "aliases": {
+    "bg": [
+     "пържени картофи",
+     "картофи",
+     "картофки",
+     "картофите",
+     "фрайс",
+     "пържени картофки"
+    ],
+    "en": [
+     "fries",
+     "french fries",
+     "chips"
+    ]
+   },
+   "price": 3.5,
+   "sizes": [
+    {
+     "id": "small",
+     "price": 3.5,
+     "label": {
+      "bg": "малки",
+      "en": "small"
+     },
+     "aliases": []
+    },
+    {
+     "id": "large",
+     "price": 4.8,
+     "label": {
+      "bg": "големи",
+      "en": "large"
+     },
+     "aliases": []
+    }
+   ],
+   "defaultSize": "small",
+   "components": [],
+   "extras": [
+    {
+     "id": "sirene",
+     "price": 1.2
+    },
+    {
+     "id": "kashkaval",
+     "price": 1.2
+    },
+    {
+     "id": "ketchup",
+     "price": 0.3
+    },
+    {
+     "id": "mayo",
+     "price": 0.3
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "rice_side",
+   "cat": "sides",
+   "bg": "Ориз",
+   "en": "Rice",
+   "gender": "m",
+   "forms": {
+    "pl": "ориза",
+    "def": "ориза"
+   },
+   "aliases": {
+    "bg": [
+     "ориз",
+     "порция ориз",
+     "ориза"
+    ],
+    "en": [
+     "rice",
+     "side of rice"
+    ]
+   },
+   "price": 2.8,
+   "components": [],
+   "extras": [],
+   "tags": [
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "grilled_veg_side",
+   "cat": "sides",
+   "bg": "Зеленчуци на скара",
+   "en": "Grilled vegetables",
+   "gender": "pl",
+   "forms": {
+    "pl": "зеленчуци на скара",
+    "def": "зеленчуците"
+   },
+   "aliases": {
+    "bg": [
+     "зеленчуци на скара",
+     "печени зеленчуци",
+     "зеленчуци"
+    ],
+    "en": [
+     "grilled vegetables",
+     "grilled veggies",
+     "vegetables"
+    ]
+   },
+   "price": 4.2,
+   "components": [],
+   "extras": [],
+   "tags": [
+    "vegetarian",
+    "vegan"
+   ]
+  },
+  {
+   "id": "garlic_bread",
+   "cat": "sides",
+   "bg": "Чеснова питка",
+   "en": "Garlic flatbread",
+   "gender": "f",
+   "forms": {
+    "pl": "чеснови питки",
+    "def": "питката"
+   },
+   "aliases": {
+    "bg": [
+     "питка",
+     "чеснова питка",
+     "питка с чесън",
+     "питки",
+     "хляб"
+    ],
+    "en": [
+     "garlic bread",
+     "flatbread",
+     "bread",
+     "pita"
+    ]
+   },
+   "price": 3.2,
+   "components": [
+    "garlic"
+   ],
+   "extras": [
+    {
+     "id": "kashkaval",
+     "price": 1
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "gluten"
+   ]
+  },
+  {
+   "id": "palachinka",
+   "cat": "desserts",
+   "bg": "Палачинка",
+   "en": "Pancake",
+   "gender": "f",
+   "forms": {
+    "pl": "палачинки",
+    "def": "палачинката"
+   },
+   "aliases": {
+    "bg": [
+     "палачинка",
+     "палачинки",
+     "палачинката",
+     "палачинкa"
+    ],
+    "en": [
+     "pancake",
+     "pancakes",
+     "crepe",
+     "crepes"
+    ]
+   },
+   "price": 4.5,
+   "components": [],
+   "extras": [
+    {
+     "id": "chocolate",
+     "price": 0.8
+    },
+    {
+     "id": "honey",
+     "price": 0.6
+    },
+    {
+     "id": "walnuts",
+     "price": 0.8
+    },
+    {
+     "id": "ice_cream",
+     "price": 1.5
+    },
+    {
+     "id": "sirene",
+     "price": 1
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "gluten",
+    "dairy"
+   ]
+  },
+  {
+   "id": "baklava",
+   "cat": "desserts",
+   "bg": "Баклава",
+   "en": "Baklava",
+   "gender": "f",
+   "forms": {
+    "pl": "баклави",
+    "def": "баклавата"
+   },
+   "aliases": {
+    "bg": [
+     "баклава",
+     "баклавата",
+     "баклавичка"
+    ],
+    "en": [
+     "baklava"
+    ]
+   },
+   "price": 4.2,
+   "components": [],
+   "extras": [
+    {
+     "id": "ice_cream",
+     "price": 1.5
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "nuts",
+    "gluten"
+   ]
+  },
+  {
+   "id": "ice_cream_cup",
+   "cat": "desserts",
+   "bg": "Сладолед",
+   "en": "Ice cream",
+   "gender": "m",
+   "forms": {
+    "pl": "сладоледа",
+    "def": "сладоледа"
+   },
+   "aliases": {
+    "bg": [
+     "сладолед",
+     "сладоледи",
+     "купа сладолед"
+    ],
+    "en": [
+     "ice cream",
+     "ice-cream",
+     "gelato"
+    ]
+   },
+   "price": 3.8,
+   "components": [],
+   "extras": [
+    {
+     "id": "chocolate",
+     "price": 0.8
+    },
+    {
+     "id": "walnuts",
+     "price": 0.8
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "dairy"
+   ]
+  },
+  {
+   "id": "yogurt_honey",
+   "cat": "desserts",
+   "bg": "Кисело мляко с мед и орехи",
+   "en": "Yogurt with honey and walnuts",
+   "gender": "n",
+   "forms": {
+    "pl": "кисели млека с мед",
+    "def": "киселото мляко"
+   },
+   "aliases": {
+    "bg": [
+     "кисело мляко",
+     "кисело мляко с мед",
+     "кисело мляко с мед и орехи",
+     "кисело млеко"
+    ],
+    "en": [
+     "yogurt",
+     "yoghurt",
+     "yogurt with honey",
+     "greek yogurt"
+    ]
+   },
+   "price": 3.9,
+   "components": [
+    "honey",
+    "walnuts"
+   ],
+   "extras": [
+    {
+     "id": "honey",
+     "price": 0.6
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "dairy",
+    "nuts"
+   ]
+  },
+  {
+   "id": "chocolate_cake",
+   "cat": "desserts",
+   "bg": "Шоколадова торта",
+   "en": "Chocolate cake",
+   "gender": "f",
+   "forms": {
+    "pl": "шоколадови торти",
+    "def": "тортата"
+   },
+   "aliases": {
+    "bg": [
+     "торта",
+     "шоколадова торта",
+     "парче торта",
+     "тортата"
+    ],
+    "en": [
+     "chocolate cake",
+     "cake",
+     "a slice of cake"
+    ]
+   },
+   "price": 5.2,
+   "components": [],
+   "extras": [
+    {
+     "id": "ice_cream",
+     "price": 1.5
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "gluten",
+    "dairy"
+   ]
+  },
+  {
+   "id": "coke",
+   "cat": "soft",
+   "bg": "Кока-Кола",
+   "en": "Coca-Cola",
+   "gender": "f",
+   "forms": {
+    "pl": "коли",
+    "def": "колата"
+   },
+   "aliases": {
+    "bg": [
+     "кола",
+     "кока кола",
+     "кока-кола",
+     "кокакола",
+     "колата",
+     "колички",
+     "колa"
+    ],
+    "en": [
+     "coke",
+     "coca cola",
+     "cola",
+     "coca-cola"
+    ]
+   },
+   "price": 2.6,
+   "sizes": [
+    {
+     "id": "small",
+     "price": 2.6,
+     "label": {
+      "bg": "0,33 л",
+      "en": "0.33 l"
+     },
+     "aliases": [
+      "0.33",
+      "330",
+      "кенче",
+      "can"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 3.4,
+     "label": {
+      "bg": "0,5 л",
+      "en": "0.5 l"
+     },
+     "aliases": [
+      "0.5",
+      "500",
+      "половинка"
+     ]
+    }
+   ],
+   "defaultSize": "small",
+   "components": [
+    "ice",
+    "lemon"
+   ],
+   "extras": [],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "coke_zero",
+   "cat": "soft",
+   "bg": "Кока-Кола Зеро",
+   "en": "Coke Zero",
+   "gender": "f",
+   "forms": {
+    "pl": "коли зеро",
+    "def": "колата зеро"
+   },
+   "aliases": {
+    "bg": [
+     "кола зеро",
+     "кока кола зеро",
+     "зеро",
+     "диетична кола",
+     "кола без захар"
+    ],
+    "en": [
+     "coke zero",
+     "diet coke",
+     "zero",
+     "sugar free coke"
+    ]
+   },
+   "price": 2.6,
+   "sizes": [
+    {
+     "id": "small",
+     "price": 2.6,
+     "label": {
+      "bg": "0,33 л",
+      "en": "0.33 l"
+     },
+     "aliases": [
+      "0.33",
+      "кенче"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 3.4,
+     "label": {
+      "bg": "0,5 л",
+      "en": "0.5 l"
+     },
+     "aliases": [
+      "0.5",
+      "половинка"
+     ]
+    }
+   ],
+   "defaultSize": "small",
+   "components": [
+    "ice",
+    "lemon"
+   ],
+   "extras": [],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "fanta",
+   "cat": "soft",
+   "bg": "Фанта",
+   "en": "Fanta",
+   "gender": "f",
+   "forms": {
+    "pl": "фанти",
+    "def": "фантата"
+   },
+   "aliases": {
+    "bg": [
+     "фанта",
+     "фантата",
+     "фанти",
+     "портокалова фанта",
+     "оранжада"
+    ],
+    "en": [
+     "fanta",
+     "orange soda"
+    ]
+   },
+   "price": 2.6,
+   "sizes": [
+    {
+     "id": "small",
+     "price": 2.6,
+     "label": {
+      "bg": "0,33 л",
+      "en": "0.33 l"
+     },
+     "aliases": [
+      "0.33",
+      "кенче"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 3.4,
+     "label": {
+      "bg": "0,5 л",
+      "en": "0.5 l"
+     },
+     "aliases": [
+      "0.5",
+      "половинка"
+     ]
+    }
+   ],
+   "defaultSize": "small",
+   "components": [
+    "ice"
+   ],
+   "extras": [],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "sprite",
+   "cat": "soft",
+   "bg": "Спрайт",
+   "en": "Sprite",
+   "gender": "m",
+   "forms": {
+    "pl": "спрайта",
+    "def": "спрайта"
+   },
+   "aliases": {
+    "bg": [
+     "спрайт",
+     "спрайта",
+     "спрайтове",
+     "лимонов спрайт"
+    ],
+    "en": [
+     "sprite",
+     "lemon soda",
+     "7up"
+    ]
+   },
+   "price": 2.6,
+   "sizes": [
+    {
+     "id": "small",
+     "price": 2.6,
+     "label": {
+      "bg": "0,33 л",
+      "en": "0.33 l"
+     },
+     "aliases": [
+      "0.33",
+      "кенче"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 3.4,
+     "label": {
+      "bg": "0,5 л",
+      "en": "0.5 l"
+     },
+     "aliases": [
+      "0.5",
+      "половинка"
+     ]
+    }
+   ],
+   "defaultSize": "small",
+   "components": [
+    "ice"
+   ],
+   "extras": [],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "water",
+   "cat": "soft",
+   "bg": "Минерална вода",
+   "en": "Mineral water",
+   "gender": "f",
+   "forms": {
+    "pl": "минерални води",
+    "def": "водата"
+   },
+   "aliases": {
+    "bg": [
+     "вода",
+     "минерална вода",
+     "минерална",
+     "води",
+     "водичка",
+     "водата"
+    ],
+    "en": [
+     "water",
+     "mineral water",
+     "bottled water"
+    ]
+   },
+   "price": 1.8,
+   "variants": [
+    {
+     "id": "still",
+     "bg": "негазирана",
+     "en": "still",
+     "aliases": {
+      "bg": [
+       "негазирана",
+       "обикновена",
+       "натурална"
+      ],
+      "en": [
+       "still",
+       "flat"
+      ]
+     }
+    },
+    {
+     "id": "sparkling",
+     "bg": "газирана",
+     "en": "sparkling",
+     "aliases": {
+      "bg": [
+       "газирана",
+       "газирана вода",
+       "с газ"
+      ],
+      "en": [
+       "sparkling",
+       "sparkling water",
+       "fizzy water",
+       "soda water"
+      ]
+     }
+    }
+   ],
+   "defaultVariant": "still",
+   "sizes": [
+    {
+     "id": "small",
+     "price": 1.8,
+     "label": {
+      "bg": "0,5 л",
+      "en": "0.5 l"
+     },
+     "aliases": [
+      "0.5"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 3.2,
+     "label": {
+      "bg": "1,5 л",
+      "en": "1.5 l"
+     },
+     "aliases": [
+      "1.5",
+      "литър и половина",
+      "голяма"
+     ]
+    }
+   ],
+   "defaultSize": "small",
+   "components": [],
+   "extras": [
+    {
+     "id": "lemon",
+     "price": 0.2
+    },
+    {
+     "id": "ice",
+     "price": 0
+    }
+   ],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "ayran",
+   "cat": "soft",
+   "bg": "Айрян",
+   "en": "Ayran yogurt drink",
+   "gender": "m",
+   "forms": {
+    "pl": "айряна",
+    "def": "айряна"
+   },
+   "aliases": {
+    "bg": [
+     "айрян",
+     "айряна",
+     "айрянче"
+    ],
+    "en": [
+     "ayran",
+     "airan",
+     "yogurt drink"
+    ]
+   },
+   "price": 2.2,
+   "components": [],
+   "extras": [],
+   "tags": [
+    "vegetarian",
+    "dairy"
+   ]
+  },
+  {
+   "id": "fresh_orange",
+   "cat": "soft",
+   "bg": "Фреш портокал",
+   "en": "Fresh orange juice",
+   "gender": "m",
+   "forms": {
+    "pl": "фреша",
+    "def": "фреша"
+   },
+   "aliases": {
+    "bg": [
+     "фреш",
+     "портокалов фреш",
+     "фреш портокал",
+     "прясно изцеден портокал",
+     "портокалов сок",
+     "сок"
+    ],
+    "en": [
+     "orange juice",
+     "fresh orange",
+     "fresh juice",
+     "juice",
+     "oj"
+    ]
+   },
+   "price": 4.2,
+   "components": [
+    "ice"
+   ],
+   "extras": [],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "lemonade",
+   "cat": "soft",
+   "bg": "Домашна лимонада",
+   "en": "Homemade lemonade",
+   "gender": "f",
+   "forms": {
+    "pl": "лимонади",
+    "def": "лимонадата"
+   },
+   "aliases": {
+    "bg": [
+     "лимонада",
+     "домашна лимонада",
+     "лимонадата",
+     "лимонади"
+    ],
+    "en": [
+     "lemonade",
+     "homemade lemonade"
+    ]
+   },
+   "price": 3.5,
+   "components": [
+    "ice",
+    "sugar"
+   ],
+   "extras": [],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "espresso",
+   "cat": "hot",
+   "bg": "Еспресо",
+   "en": "Espresso",
+   "gender": "n",
+   "forms": {
+    "pl": "кафета",
+    "def": "кафето"
+   },
+   "aliases": {
+    "bg": [
+     "еспресо",
+     "кафе",
+     "кафенце",
+     "кафета",
+     "кафето"
+    ],
+    "en": [
+     "espresso",
+     "coffee",
+     "coffees",
+     "espressos"
+    ]
+   },
+   "price": 2.2,
+   "sizes": [
+    {
+     "id": "single",
+     "price": 2.2,
+     "label": {
+      "bg": "единично",
+      "en": "single"
+     },
+     "aliases": []
+    },
+    {
+     "id": "double",
+     "price": 3.2,
+     "label": {
+      "bg": "двойно",
+      "en": "double"
+     },
+     "aliases": [
+      "дълго"
+     ]
+    }
+   ],
+   "defaultSize": "single",
+   "components": [],
+   "extras": [
+    {
+     "id": "milk",
+     "price": 0.3
+    },
+    {
+     "id": "sugar",
+     "price": 0
+    }
+   ],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "cappuccino",
+   "cat": "hot",
+   "bg": "Капучино",
+   "en": "Cappuccino",
+   "gender": "n",
+   "forms": {
+    "pl": "капучино",
+    "def": "капучиното"
+   },
+   "aliases": {
+    "bg": [
+     "капучино",
+     "капучинo",
+     "капуч"
+    ],
+    "en": [
+     "cappuccino",
+     "capuccino",
+     "cappucino"
+    ]
+   },
+   "price": 3.2,
+   "components": [
+    "milk"
+   ],
+   "extras": [
+    {
+     "id": "sugar",
+     "price": 0
+    },
+    {
+     "id": "chocolate",
+     "price": 0.3
+    }
+   ],
+   "tags": [
+    "vegetarian",
+    "dairy"
+   ]
+  },
+  {
+   "id": "tea",
+   "cat": "hot",
+   "bg": "Чай",
+   "en": "Tea",
+   "gender": "m",
+   "forms": {
+    "pl": "чая",
+    "def": "чая"
+   },
+   "aliases": {
+    "bg": [
+     "чай",
+     "чайче",
+     "билков чай",
+     "чая"
+    ],
+    "en": [
+     "tea",
+     "herbal tea",
+     "cup of tea"
+    ]
+   },
+   "price": 2.2,
+   "components": [],
+   "extras": [
+    {
+     "id": "honey",
+     "price": 0.5
+    },
+    {
+     "id": "lemon",
+     "price": 0.2
+    },
+    {
+     "id": "sugar",
+     "price": 0
+    }
+   ],
+   "tags": [
+    "vegan"
+   ]
+  },
+  {
+   "id": "beer",
+   "cat": "alcohol",
+   "bg": "Бира",
+   "en": "Beer",
+   "gender": "f",
+   "forms": {
+    "pl": "бири",
+    "def": "бирата"
+   },
+   "aliases": {
+    "bg": [
+     "бира",
+     "бири",
+     "бирата",
+     "биричка",
+     "наливна бира",
+     "бирите"
+    ],
+    "en": [
+     "beer",
+     "beers",
+     "draft beer",
+     "pint"
+    ]
+   },
+   "price": 3.4,
+   "requiresVariant": true,
+   "variants": [
+    {
+     "id": "zagorka",
+     "bg": "Загорка",
+     "en": "Zagorka",
+     "aliases": {
+      "bg": [
+       "загорка",
+       "загорки"
+      ],
+      "en": [
+       "zagorka"
+      ]
+     }
+    },
+    {
+     "id": "kamenitza",
+     "bg": "Каменица",
+     "en": "Kamenitza",
+     "aliases": {
+      "bg": [
+       "каменица",
+       "каменици"
+      ],
+      "en": [
+       "kamenitza",
+       "kamenica"
+      ]
+     }
+    },
+    {
+     "id": "pirinsko",
+     "bg": "Пиринско",
+     "en": "Pirinsko",
+     "aliases": {
+      "bg": [
+       "пиринско",
+       "пиринска"
+      ],
+      "en": [
+       "pirinsko"
+      ]
+     }
+    }
+   ],
+   "sizes": [
+    {
+     "id": "small",
+     "price": 2.8,
+     "label": {
+      "bg": "0,33 л",
+      "en": "0.33 l"
+     },
+     "aliases": [
+      "0.33",
+      "малка бира",
+      "бутилка"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 3.4,
+     "label": {
+      "bg": "0,5 л",
+      "en": "0.5 l"
+     },
+     "aliases": [
+      "0.5",
+      "половинка",
+      "наливна"
+     ]
+    }
+   ],
+   "defaultSize": "large",
+   "components": [],
+   "extras": [],
+   "tags": [
+    "vegan",
+    "gluten",
+    "alcohol"
+   ]
+  },
+  {
+   "id": "wine",
+   "cat": "alcohol",
+   "bg": "Вино",
+   "en": "Wine",
+   "gender": "n",
+   "forms": {
+    "pl": "вина",
+    "def": "виното"
+   },
+   "aliases": {
+    "bg": [
+     "вино",
+     "винце",
+     "виното",
+     "вина"
+    ],
+    "en": [
+     "wine",
+     "wines"
+    ]
+   },
+   "price": 4.5,
+   "requiresVariant": true,
+   "variants": [
+    {
+     "id": "red",
+     "bg": "червено",
+     "en": "red",
+     "aliases": {
+      "bg": [
+       "червено",
+       "червено вино",
+       "червеното"
+      ],
+      "en": [
+       "red",
+       "red wine"
+      ]
+     }
+    },
+    {
+     "id": "white",
+     "bg": "бяло",
+     "en": "white",
+     "aliases": {
+      "bg": [
+       "бяло",
+       "бяло вино",
+       "бялото"
+      ],
+      "en": [
+       "white",
+       "white wine"
+      ]
+     }
+    },
+    {
+     "id": "rose",
+     "bg": "розе",
+     "en": "rosé",
+     "aliases": {
+      "bg": [
+       "розе",
+       "розе вино",
+       "розово"
+      ],
+      "en": [
+       "rose",
+       "rosé",
+       "rose wine"
+      ]
+     }
+    }
+   ],
+   "sizes": [
+    {
+     "id": "glass",
+     "price": 4.5,
+     "label": {
+      "bg": "чаша",
+      "en": "glass"
+     },
+     "aliases": []
+    },
+    {
+     "id": "bottle",
+     "price": 22,
+     "label": {
+      "bg": "бутилка",
+      "en": "bottle"
+     },
+     "aliases": []
+    }
+   ],
+   "defaultSize": "glass",
+   "components": [],
+   "extras": [],
+   "tags": [
+    "vegan",
+    "alcohol"
+   ]
+  },
+  {
+   "id": "rakia",
+   "cat": "alcohol",
+   "bg": "Ракия",
+   "en": "Rakia",
+   "gender": "f",
+   "forms": {
+    "pl": "ракии",
+    "def": "ракията"
+   },
+   "aliases": {
+    "bg": [
+     "ракия",
+     "ракийка",
+     "ракии",
+     "ракията"
+    ],
+    "en": [
+     "rakia",
+     "rakija",
+     "brandy"
+    ]
+   },
+   "price": 3.8,
+   "variants": [
+    {
+     "id": "grape",
+     "bg": "гроздова",
+     "en": "grape",
+     "aliases": {
+      "bg": [
+       "гроздова",
+       "гроздова ракия"
+      ],
+      "en": [
+       "grape",
+       "grape rakia"
+      ]
+     }
+    },
+    {
+     "id": "plum",
+     "bg": "сливова",
+     "en": "plum",
+     "aliases": {
+      "bg": [
+       "сливова",
+       "сливова ракия",
+       "сливовица"
+      ],
+      "en": [
+       "plum",
+       "plum rakia",
+       "slivovitz"
+      ]
+     }
+    }
+   ],
+   "defaultVariant": "grape",
+   "sizes": [
+    {
+     "id": "small",
+     "price": 3.8,
+     "label": {
+      "bg": "50 мл",
+      "en": "50 ml"
+     },
+     "aliases": [
+      "50",
+      "малка"
+     ]
+    },
+    {
+     "id": "large",
+     "price": 6.5,
+     "label": {
+      "bg": "100 мл",
+      "en": "100 ml"
+     },
+     "aliases": [
+      "100",
+      "двойна",
+      "голяма",
+      "double"
+     ]
+    }
+   ],
+   "defaultSize": "small",
+   "components": [
+    "ice"
+   ],
+   "extras": [
+    {
+     "id": "ice",
+     "price": 0
+    }
+   ],
+   "tags": [
+    "vegan",
+    "alcohol"
+   ]
+  }
+ ]
+}
