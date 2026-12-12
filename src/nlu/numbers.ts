@@ -3,7 +3,7 @@ import { isCyrillic, isLatin, skeleton } from "./text";
 export interface Qty { n: number; approx?: boolean; scope?: boolean }
 
 const BG: Record<string, Qty> = {
-  един: { n: 1 }, една: { n: 1 }, едно: { n: 1 }, единия: { n: 1, scope: true }, единият: { n: 1, scope: true }, едната: { n: 1, scope: true }, едното: { n: 1, scope: true },
+  един: { n: 1 }, една: { n: 1 }, едно: { n: 1 }, единия: { n: 1, scope: true }, единият: { n: 1, scope: true }, едната: { n: 1, scope: true }, едното: { n: 1, scope: true }, едните: { n: 1, scope: true }, единя: { n: 1, scope: true },
   два: { n: 2 }, две: { n: 2 }, двама: { n: 2 }, двете: { n: 2, scope: true }, двата: { n: 2, scope: true }, двамата: { n: 2, scope: true },
   три: { n: 3 }, трима: { n: 3 }, трите: { n: 3, scope: true }, четири: { n: 4 }, четирима: { n: 4 }, пет: { n: 5 }, петима: { n: 5 },
   шест: { n: 6 }, шестима: { n: 6 }, седем: { n: 7 }, осем: { n: 8 }, девет: { n: 9 }, десет: { n: 10 },

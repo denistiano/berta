@@ -344,7 +344,7 @@ export class OrderSession {
         this.order.lines.splice(this.order.lines.indexOf(target) + 1, 0, part);
         target = part;
       }
-      for (const r of pl.removals) if (!target.removals.includes(r)) target.removals.push(r);
+      for (const r of pl.removals) { const xi = target.extras.findIndex((x) => x.id === r); if (xi >= 0) target.extras.splice(xi, 1); else if (!target.removals.includes(r)) target.removals.push(r); }
       for (const e of pl.extras) { const x = target.extras.find((y) => y.id === e.id); if (x) x.qty = Math.max(x.qty, e.qty); else target.extras.push({ ...e }); }
       for (const s of pl.subs) if (!target.subs.some((y) => y.from === s.from)) target.subs.push({ ...s });
       for (const n of pl.notes) if (!target.notes.includes(n)) target.notes.push(n);
@@ -359,16 +359,34 @@ export class OrderSession {
       const last = this.order.lines[this.order.lines.length - 1];
       const pick = (pred: (l: Line) => boolean): Line[] => {
         if (pool.length) return pool.filter(pred);
-        const lastHit = [...(this.lastAdded.length ? this.order.lines.filter((l) => this.lastAdded.some((a) => a.itemId === l.itemId)) : []), ...this.order.lines].reverse().find(pred);
+        let lastHit = [...(this.lastAdded.length ? this.order.lines.filter((l) => this.lastAdded.some((a) => a.itemId === l.itemId)) : []), ...this.order.lines].reverse().find(pred);
+        // "едните без сирене" / "one of them with ketchup": peel the partial quantity off first
+        const dq = p.danglingQty;
+        if (lastHit && dq && dq.n >= 1 && dq.n < lastHit.qty) {
+          if (!splitDone.has(lastHit)) {
+            const part = { ...stripLine(lastHit), uid: newUid(), qty: dq.n };
+            lastHit.qty -= dq.n;
+            this.order.lines.splice(this.order.lines.indexOf(lastHit) + 1, 0, part);
+            splitDone.set(lastHit, part);
+          }
+          lastHit = splitDone.get(lastHit)!;
+        } else if (lastHit && splitDone.has(lastHit)) lastHit = splitDone.get(lastHit)!;
         return lastHit ? [lastHit] : [];
       };
+      const splitDone = new Map<Line, Line>();
+      const dropOrRemove = (t: Line, r: string): boolean => {
+        const xi = t.extras.findIndex((x) => x.id === r);
+        if (xi >= 0) { t.extras.splice(xi, 1); return true; }
+        if (!t.removals.includes(r)) { t.removals.push(r); return true; }
+        return false;
+      };
       for (const r of fl.removals) {
-        const ts = pick((l) => this.cat.item(l.itemId).components.includes(r));
+        const ts = pick((l) => this.cat.item(l.itemId).components.includes(r) || l.extras.some((x) => x.id === r));
         if (!ts.length) {
           if (last) { last.notes.push("text:без " + this.cat.ingName(r, "bg").toLowerCase()); changed = true; targets.push(last); }
           continue;
         }
-        for (const t of ts) if (!t.removals.includes(r)) { t.removals.push(r); changed = true; targets.push(t); }
+        for (const t of ts) if (dropOrRemove(t, r)) { changed = true; targets.push(t); }
       }
       for (const e of fl.extras) {
         const ts = pick((l) => this.cat.item(l.itemId).extras.some((x) => x.id === e.id));

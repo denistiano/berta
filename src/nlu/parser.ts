@@ -76,6 +76,8 @@ export class Parser {
       else if (res.orderNotes.length) { act = "note"; source = "override"; }
     }
     if (act === "add" && res.replaces.length && !strongItems) { act = "replace"; source = "override"; }
+    // "едните без сирене", "one of them with ketchup": a partitive quantity plus modifiers edits what is there
+    if ((act === "add" || act === "remove" || act === "repeat") && !strongItems && !res.removeRefs.length && res.danglingQty?.scope && hasFloat) { act = "modify"; source = "override"; }
     if (act === "add" && !strongItems && res.danglingQty && mentions.some((m) => m.cue === "SAME")) { act = "repeat"; source = "override"; }
     if (res.removeRefs.length && !strongItems && (act === "add" || act === "modify" || act === "note" || act === "filler" || act === "greeting")) { act = "remove"; source = "override"; }
     const first = firstContent(p.sk);
@@ -87,6 +89,11 @@ export class Parser {
     if ((act === "modify" || act === "add") && res.lines.length === 1 && !hasFloat && MAKE_IT.some((ph) => containsPhrase(p.sk, ph))) {
       const l = res.lines[0];
       if (!l.removals.length && !l.extras.length && !l.subs.length && !l.notes.length && !l.sizeExplicit) { act = "replace"; source = "override"; }
+    }
+    // "make one of the cokes a large", "направи едната кола голяма": resize existing lines
+    if (act !== "question" && first >= 0 && RESIZE_VERBS.has(p.sk[first]) && mentions.some((m) => m.kind === "SIZE")) {
+      if (!res.lines.length && res.removeRefs.length) { res.lines = res.removeRefs; res.removeRefs = []; }
+      if (res.lines.length) { act = "modify"; source = "override"; }
     }
     if (act === "question") res.question = questionInfo(p.sk, this.cat);
     res.act = act;
@@ -608,6 +615,7 @@ function isPureOrder(sk: string[], ms: Mention[]): boolean {
   if (firstKind && firstKind.kind === "CUE" && (firstKind.cue === "REMOVE" || firstKind.cue === "SUBST")) return false;
   return sk.every((t, i) => cov[i] || PURE_OK.has(t));
 }
+const RESIZE_VERBS = new Set(["make", "change", "направи", "направете", "нека", "смени", "сменете"].map(skeleton));
 const MAKE_IT = ["make it", "make that", "change it to", "change that to", "нека да е", "нека е", "направи го", "направи я", "направете го", "по добре", "instead make it"].map((x) => tokenize(x).map(skeleton));
 function containsPhrase(sk: string[], ph: string[]): boolean { for (let i = 0; i + ph.length <= sk.length; i++) if (ph.every((t, k) => sk[i + k] === t)) return true; return false; }
 function firstContent(sk: string[]): number { for (let i = 0; i < sk.length; i++) if (!FILLERS.has(sk[i])) return i; return -1; }

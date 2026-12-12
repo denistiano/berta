@@ -195,5 +195,10 @@ export const CASES: Case[] = [
   c("en-confirm-1", "en", "confirm", ["a burger and a coke", "that's all"], [{ item: "classic_burger" }, { item: "coke" }], { status: "confirmed" }),
   c("en-cancel-1", "en", "cancel", ["a burger and a coke", "cancel the order"], [], { status: "cancelled" }),
   c("en-unknown-1", "en", "unknown", "a pizza and a coke", [{ item: "coke" }], { unknown: 1 }),
+  // partitive edits after the fact, extras taken back, resizing one of several
+  c("bg-part-1", "bg", "partitive", ["две пържени картофки със сирене", "едните без сирене"], [{ item: "fries", extras: ["sirene"] }, { item: "fries" }]),
+  c("bg-part-2", "bg", "partitive", ["два бургера", "единият без лук"], [{ item: "classic_burger" }, { item: "classic_burger", remove: ["onion"] }]),
+  c("bg-part-3", "bg", "partitive", ["пържени картофи със сирене", "без сирене"], [{ item: "fries" }]),
+  c("en-resize-1", "en", "size", ["two cokes", "make one of the cokes a large"], [{ item: "coke" }, { item: "coke", size: "large" }]),
   c("en-unknown-2", "en", "unknown", "two tacos and a beer kamenitza", [{ item: "beer", variant: "kamenitza" }], { unknown: 1 }),
 ];
